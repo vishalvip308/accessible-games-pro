@@ -604,7 +604,10 @@ async function publishInAppNotice() {
       text: value("notice-text-1"),
       text2: value("notice-text-2"),
       text3: value("notice-text-3"),
-      speak: Boolean(qs("#notice-speak") && qs("#notice-speak").checked),
+      /* Notices no longer speak in the app (5.7.42 posts them to the
+         notification tray instead), so the field is written as false. Older
+         builds that still read it stay silent too. */
+      speak: false,
       ts: Date.now(),
       by: (user && user.email) || ""
     });

@@ -147,6 +147,9 @@ function isOlderVersion(candidate, reference) {
 function renderDownload() {
   const saved = state.settings.version || "";
   const behind = saved ? isOlderVersion(saved, siteDefaults.version) : false;
+  /* True when the saved settings describe an older build than the one this
+     page ships with: everything release-related then comes from the page
+     itself, so a stale saved copy can never be shown against a newer build. */
   const url = (!behind && state.settings.apkUrl) || siteDefaults.apkUrl;
   const version = (!behind && saved) || siteDefaults.version;
   for (const id of ["download-btn", "download-btn-2"]) {
@@ -159,7 +162,7 @@ function renderDownload() {
      build, so the page shows the same numbers the panel holds. When the
      settings do not carry them yet, the values written into the page stay. */
   const dateEl = qs("#release-date");
-  if (dateEl && state.settings.releaseDate) {
+  if (dateEl && !behind && state.settings.releaseDate) {
     const parsed = new Date(String(state.settings.releaseDate) + "T00:00:00");
     if (!Number.isNaN(parsed.getTime())) {
       dateEl.textContent = new Intl.DateTimeFormat(localeFor(getLang()), {
@@ -169,7 +172,7 @@ function renderDownload() {
   }
   const sizeEl = qs("#release-size");
   const sizeBytes = Number(state.settings.sizeBytes);
-  if (sizeEl && sizeBytes > 0) {
+  if (sizeEl && !behind && sizeBytes > 0) {
     sizeEl.textContent = new Intl.NumberFormat(localeFor(getLang()), {
       minimumFractionDigits: 1, maximumFractionDigits: 1
     }).format(sizeBytes / 1000000) + " MB";
@@ -180,7 +183,7 @@ function renderDownload() {
   const releaseList = qs("#release-list");
   if (notesBody) {
     const notes = state.settings.notes || {};
-    const text = notes[getLang()] || notes.en || notes.hi || notes.ur || "";
+    const text = behind ? "" : (notes[getLang()] || notes.en || notes.hi || notes.ur || "");
     const lines = String(text || "").split("\n").map((line) => line.trim()).filter(Boolean);
     if (lines.length && releaseList) {
       /* The published release notes replace the list built into the page,

@@ -29,7 +29,7 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://accessible-games-pro.surge.sh/download/AccessibleGamesPro-latest.apk",
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk",
   version: "5.7.41",
   versionCode: 61,
   contactEmail: "vishalvip308@gmail.com",

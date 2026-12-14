@@ -30,10 +30,14 @@ export function isConfigured() {
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
   apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk",
-  version: "5.7.49",
-  versionCode: 69,
+  version: "5.7.52",
+  versionCode: 72,
   contactEmail: "vishalvip308@gmail.com",
-  notes: { hi: "", en: "", ur: "" }
+  notes: {
+    hi: "एक्सेसिबिलिटी और बेहतर की गई है।",
+    en: "Accessibility has been improved.",
+    ur: "ایکسیسبلٹی کو مزید بہتر بنایا گیا ہے۔"
+  }
 };
 
 /* Who may open the admin panel. The dashboard is not rendered for anyone else.

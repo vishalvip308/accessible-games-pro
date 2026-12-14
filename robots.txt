@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://vishalvip308.github.io/accessible-games-pro/sitemap.xml

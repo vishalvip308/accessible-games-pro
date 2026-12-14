@@ -229,6 +229,30 @@ function bindTabs() {
   });
 }
 
+/* The maintenance switch carries the name only; the on/off word lives in a
+   live region that is rewritten whenever the switch changes, whenever the
+   saved value comes back from the database, and when the language changes.
+   A screen reader then hears "Maintenance mode, on" or "Maintenance mode,
+   off" instead of one fixed phrase that never moves. */
+function maintStateText(on) {
+  return t("admin.maint.state", {
+    name: t("admin.maint.name"),
+    state: t(on ? "admin.state.on" : "admin.state.off")
+  });
+}
+
+function renderMaintState() {
+  const toggle = qs("#maint-toggle");
+  const line = qs("#maint-state");
+  if (!line) return;
+  line.textContent = maintStateText(Boolean(toggle && toggle.checked));
+}
+
+function setMaintLine(text) {
+  const line = qs("#maint-state");
+  if (line) line.textContent = text;
+}
+
 /* ---------- App Settings: maintenance and minimum version ---------- */
 
 async function loadAppSettings() {
@@ -240,6 +264,7 @@ async function loadAppSettings() {
     const data = snap.exists() ? snap.data() : {};
     const toggle = qs("#maint-toggle");
     if (toggle) toggle.checked = Boolean(data.maintenance);
+    renderMaintState();
     setValue("maint-msg", typeof data.maintenanceMsg === "string" ? data.maintenanceMsg : "");
     setValue("min-version", data.minVersion === undefined ? "" : data.minVersion);
     setStatus(status, "");
@@ -250,16 +275,46 @@ async function loadAppSettings() {
 
 async function saveMaintenance() {
   const status = qs("#app-status");
+  const toggle = qs("#maint-toggle");
+  const button = qs("#maint-save");
+  const wanted = Boolean(toggle && toggle.checked);
+  setStatus(status, "");
+  if (button) button.disabled = true;
   try {
     const f = await ensureFirebase();
     await f.setDoc(f.doc(f.db, "config", "app"), {
-      maintenance: Boolean(qs("#maint-toggle") && qs("#maint-toggle").checked),
+      maintenance: wanted,
       maintenanceMsg: value("maint-msg")
     }, { merge: true });
-    setStatus(status, t("status.saved"));
-    announce(t("status.saved"));
+    /* Read it back: the panel and the announcement must report what the
+       database really holds, not what we meant to write. */
+    let stored = null;
+    let storedMessage = null;
+    try {
+      const check = await f.getDoc(f.doc(f.db, "config", "app"));
+      if (check.exists()) {
+        const data = check.data();
+        stored = Boolean(data.maintenance);
+        storedMessage = typeof data.maintenanceMsg === "string" ? data.maintenanceMsg : null;
+      }
+    } catch (error) {
+      stored = null;
+    }
+    if (stored === null) {
+      setMaintLine(t("admin.maint.readbackFailed"));
+      return;
+    }
+    if (toggle) toggle.checked = stored;
+    if (storedMessage !== null) setValue("maint-msg", storedMessage);
+    setMaintLine(stored === wanted
+      ? t("admin.maint.saved", { state: maintStateText(stored) })
+      : t("admin.maint.notSaved", { state: maintStateText(stored) }));
   } catch (error) {
-    setStatus(status, errorText(error), true);
+    const message = errorText(error);
+    setMaintLine(message);
+    setStatus(status, message, true);
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 
@@ -326,13 +381,33 @@ async function loadGameSwitches() {
 
 async function saveGameSwitch(key, box) {
   const status = qs("#games-status");
+  const wanted = box.checked;
+  box.disabled = true;
   try {
     const f = await ensureFirebase();
-    await f.setDoc(f.doc(f.db, "config", "games"), { [key]: box.checked }, { merge: true });
-    setStatus(status, t("status.gameSaved"));
+    await f.setDoc(f.doc(f.db, "config", "games"), { [key]: wanted }, { merge: true });
+    /* Same rule as the maintenance switch: report what the database holds. */
+    let stored = null;
+    try {
+      const check = await f.getDoc(f.doc(f.db, "config", "games"));
+      if (check.exists()) stored = Boolean(check.data()[key]);
+    } catch (error) {
+      stored = null;
+    }
+    if (stored === null) {
+      setStatus(status, t("admin.games.readbackFailed", { name: key }), true);
+      return;
+    }
+    box.checked = stored;
+    const state = t(stored ? "admin.state.on" : "admin.state.off");
+    setStatus(status, stored === wanted
+      ? t("admin.games.saved", { name: key, state })
+      : t("admin.games.notSaved", { name: key, state }), stored !== wanted);
   } catch (error) {
+    box.checked = !wanted;
     setStatus(status, errorText(error), true);
-    box.checked = !box.checked;
+  } finally {
+    box.disabled = false;
   }
 }
 
@@ -777,6 +852,11 @@ function bind() {
     const element = qs(selector);
     if (element) element.addEventListener("click", handler);
   });
+
+  const maint = qs("#maint-toggle");
+  if (maint) maint.addEventListener("change", renderMaintState);
+
+  document.addEventListener("agp:langchange", renderMaintState);
 
   const search = qs("#user-search");
   if (search) {

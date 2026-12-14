@@ -228,9 +228,10 @@
         <h3 data-i18n="admin.maint.h">Maintenance mode</h3>
         <p data-i18n="admin.maint.d">When it is on, online features stop in the app and the message below is shown to players.</p>
         <label class="check" for="maint-toggle">
-          <input type="checkbox" id="maint-toggle">
-          <span data-i18n="admin.maint.on">Maintenance is on</span>
+          <input type="checkbox" id="maint-toggle" aria-describedby="maint-state">
+          <span data-i18n="admin.maint.name">Maintenance mode</span>
         </label>
+        <p class="toggle-state" id="maint-state" role="status" aria-live="polite">Maintenance mode, off</p>
         <div class="field">
           <label for="maint-msg" data-i18n="admin.maint.msg">Message shown in the app</label>
           <textarea id="maint-msg" rows="3"></textarea>

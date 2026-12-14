@@ -357,7 +357,8 @@ select {
 .release-list { margin: 0; padding-inline-start: 1.3rem; }
 .release-list li { margin-block-end: .65rem; }
 .release-list li:last-child { margin-block-end: 0; }
-[hidden] { display: none !important; }
+
+.toggle-state { margin: .35rem 0 .9rem; font-weight: 600; color: var(--brand); }
 
 /* ---------- footer ---------- */
 

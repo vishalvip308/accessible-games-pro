@@ -155,6 +155,25 @@ function renderDownload() {
   }
   const versionText = qs("#version-text");
   if (versionText) versionText.textContent = t("hero.version", { version });
+  /* Release date and file size: published into the site settings with every
+     build, so the page shows the same numbers the panel holds. When the
+     settings do not carry them yet, the values written into the page stay. */
+  const dateEl = qs("#release-date");
+  if (dateEl && state.settings.releaseDate) {
+    const parsed = new Date(String(state.settings.releaseDate) + "T00:00:00");
+    if (!Number.isNaN(parsed.getTime())) {
+      dateEl.textContent = new Intl.DateTimeFormat(localeFor(getLang()), {
+        day: "numeric", month: "long", year: "numeric"
+      }).format(parsed);
+    }
+  }
+  const sizeEl = qs("#release-size");
+  const sizeBytes = Number(state.settings.sizeBytes);
+  if (sizeEl && sizeBytes > 0) {
+    sizeEl.textContent = new Intl.NumberFormat(localeFor(getLang()), {
+      minimumFractionDigits: 1, maximumFractionDigits: 1
+    }).format(sizeBytes / 1000000) + " MB";
+  }
   const notesTitle = qs("#notes-title");
   if (notesTitle) notesTitle.textContent = t("dl.notes", { version });
   const notesBody = qs("#notes-text");
@@ -162,8 +181,19 @@ function renderDownload() {
   if (notesBody) {
     const notes = state.settings.notes || {};
     const text = notes[getLang()] || notes.en || notes.hi || notes.ur || "";
-    if (text) {
-      /* Admin panel wrote its own notes: they replace the built-in list. */
+    const lines = String(text || "").split("\n").map((line) => line.trim()).filter(Boolean);
+    if (lines.length && releaseList) {
+      /* The published release notes replace the list built into the page,
+         one line per bullet, so the notice keeps its shape. */
+      releaseList.textContent = "";
+      for (const line of lines) {
+        const item = document.createElement("li");
+        item.textContent = line;
+        releaseList.append(item);
+      }
+      releaseList.hidden = false;
+      notesBody.hidden = true;
+    } else if (text) {
       notesBody.textContent = text;
       notesBody.hidden = false;
       if (releaseList) releaseList.hidden = true;

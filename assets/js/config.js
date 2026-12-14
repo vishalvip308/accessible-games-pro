@@ -30,8 +30,8 @@ export function isConfigured() {
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
   apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk",
-  version: "5.7.48",
-  versionCode: 68,
+  version: "5.7.49",
+  versionCode: 69,
   contactEmail: "vishalvip308@gmail.com",
   notes: { hi: "", en: "", ur: "" }
 };

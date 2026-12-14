@@ -124,9 +124,31 @@ function renderNotices() {
   }
 }
 
+/* Numbers only, so "5.7.43" and "5.7.43-beta" compare sensibly. */
+function versionParts(text) {
+  return String(text || "").split(/[^0-9]+/).filter(Boolean).map(Number);
+}
+
+/* True when the saved setting names an older build than the one this page
+   ships with. A saved setting that has fallen behind must not make the page
+   advertise an old version after a new APK is published. */
+function isOlderVersion(candidate, reference) {
+  const a = versionParts(candidate);
+  const b = versionParts(reference);
+  if (!a.length || !b.length) return false;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const left = a[i] || 0;
+    const right = b[i] || 0;
+    if (left !== right) return left < right;
+  }
+  return false;
+}
+
 function renderDownload() {
-  const url = state.settings.apkUrl || siteDefaults.apkUrl;
-  const version = state.settings.version || siteDefaults.version;
+  const saved = state.settings.version || "";
+  const behind = saved ? isOlderVersion(saved, siteDefaults.version) : false;
+  const url = (!behind && state.settings.apkUrl) || siteDefaults.apkUrl;
+  const version = (!behind && saved) || siteDefaults.version;
   for (const id of ["download-btn", "download-btn-2"]) {
     const link = qs("#" + id);
     if (link) link.href = url;

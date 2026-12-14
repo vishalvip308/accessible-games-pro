@@ -343,6 +343,22 @@ select {
 .steps { padding-inline-start: 1.4rem; max-width: var(--measure); }
 .steps li { margin-block-end: .75rem; }
 
+.release {
+  background: var(--surface);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem 1.25rem;
+  max-width: var(--measure);
+}
+.release h3 { margin: 0 0 .45rem; }
+.release-meta { margin: 0 0 .9rem; color: var(--text-soft); font-size: .95rem; }
+.release-meta strong { color: var(--text); }
+.release-meta .dot { margin-inline: .35rem; }
+.release-list { margin: 0; padding-inline-start: 1.3rem; }
+.release-list li { margin-block-end: .65rem; }
+.release-list li:last-child { margin-block-end: 0; }
+[hidden] { display: none !important; }
+
 /* ---------- footer ---------- */
 
 .site-footer {

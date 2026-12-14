@@ -136,10 +136,19 @@ function renderDownload() {
   const notesTitle = qs("#notes-title");
   if (notesTitle) notesTitle.textContent = t("dl.notes", { version });
   const notesBody = qs("#notes-text");
+  const releaseList = qs("#release-list");
   if (notesBody) {
     const notes = state.settings.notes || {};
     const text = notes[getLang()] || notes.en || notes.hi || notes.ur || "";
-    notesBody.textContent = text || t("dl.notes.empty");
+    if (text) {
+      /* Admin panel wrote its own notes: they replace the built-in list. */
+      notesBody.textContent = text;
+      notesBody.hidden = false;
+      if (releaseList) releaseList.hidden = true;
+    } else {
+      notesBody.hidden = true;
+      if (releaseList) releaseList.hidden = false;
+    }
   }
 }
 

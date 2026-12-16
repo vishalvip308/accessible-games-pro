@@ -29,17 +29,17 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.69.apk",
-  version: "5.7.69",
-  versionCode: 94,
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.71.apk",
+  version: "5.7.71",
+  versionCode: 98,
   releaseDate: "2026-12-16",
-  sizeBytes: 26194930,
-  sha256: "f350611b0de573254fb562b676496909fe71467fa238f2434c588b3fa4f5b160",
+  sizeBytes: 26161905,
+  sha256: "05cf9d12352d8c0dbea7e88a6ad45de87cb4c01400f43267ac53a412b88bc4f5",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "नया: अब गेम और वॉइस रूम में और लोग जुड़ सकते हैं। इनकी संख्या समय-समय पर बढ़ाई जाएगी।",
-    en: "New: games and voice rooms can now hold more people. These numbers will be increased from time to time.",
-    ur: "نیا: اب گیمز اور وائس رومز میں زیادہ لوگ شامل ہو سکتے ہیں۔ ان کی تعداد وقتاً فوقتاً بڑھائی جائے گی."
+    hi: "नया: पर्सनल चैट में अब वॉइस कॉल, वॉइस मैसेज और रिएक्शन उपलब्ध हैं। चैट से सीधे कॉल करें, वॉइस मैसेज भेजें, और किसी भी मैसेज पर लॉन्ग प्रेस करके रिएक्शन दें।",
+    en: "New: personal chat now has voice calls, voice messages and reactions. Call a friend straight from the chat, send a voice message, and long-press any message to react.",
+    ur: "نیا: پرسنل چیٹ میں اب وائس کال، وائس میسج اور ری ایکشن دستیاب ہیں۔ چیٹ سے سیدھا کال کریں، وائس میسج بھیجیں، اور کسی بھی میسج پر لانگ پریس کر کے ری ایکشن دیں۔"
   }
 };
 

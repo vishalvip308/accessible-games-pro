@@ -1,9 +1,9 @@
 /* Public website behaviour: welcome bar, clock, visitor counter, notices,
    download link, contact link and the language selector. */
 
-import { applyLanguage, detectLang, getLang, t, LANG_NAMES } from "./i18n.js?v=5.7.69";
+import { applyLanguage, detectLang, getLang, t, LANG_NAMES } from "./i18n.js?v=5.7.71";
 import { announce, formatDate, formatNumber, localeFor, qs } from "./ui.js";
-import { isConfigured, siteDefaults, SITE_ROOT, firebaseConfig } from "./config.js?v=5.7.69";
+import { isConfigured, siteDefaults, SITE_ROOT, firebaseConfig } from "./config.js?v=5.7.71";
 
 const state = {
   settings: { ...siteDefaults },

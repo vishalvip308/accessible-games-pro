@@ -3,12 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms &amp; Conditions — Accessible Games Pro</title>
+<title>Terms of Conditions - Accessible Games Pro</title>
 <meta name="description" content="Terms and conditions for the Accessible Games Pro app and website.">
 <meta name="theme-color" content="#0b1740">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/main.css">
 <script type="module" src="assets/js/site.js"></script>
+<style>
+.terms-section { padding-block-start: clamp(1.5rem, 4vw, 3rem); }
+#terms-audio {
+  max-width: var(--measure);
+  background: var(--surface);
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  padding: clamp(.85rem, 2.5vw, 1.35rem);
+  margin-block: 1rem 1.75rem;
+}
+#terms-audio h2 { margin: 0; }
+#terms-audio p { margin-block: .35rem .75rem; }
+.terms-players { display: grid; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.terms-player { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+.terms-player audio { max-width: 100%; }
+.terms-player audio:not([controls]) { display: none; }
+.terms-player button { min-inline-size: min(12rem, 100%); max-inline-size: 100%; text-align: center; }
+.terms-player-status { color: var(--text); }
+.terms-copy h2:first-child { margin-block-start: 0; }
+html[lang="ur"] .terms-section h1,
+html[lang="ur"] .terms-section h2 { line-height: 1.85; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -38,168 +60,126 @@
       <li><a href="index.html#download" data-i18n="nav.download">Download</a></li>
       <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
       <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+      <li><a href="terms.html" aria-current="page" data-i18n="footer.terms">Terms &amp; Conditions</a></li>
     </ul>
   </nav>
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="section">
+  <section class="section terms-section">
     <div class="wrap">
+      <h1 lang="en" data-lang-block="en">Terms of Conditions - Accessible Games Pro</h1>
+      <h1 lang="hi" data-lang-block="hi" hidden>नियम और शर्तें</h1>
+      <h1 lang="ur" data-lang-block="ur" hidden>شرائط و ضوابط - ایکسیسبل گیمز پرو</h1>
 
-      <article class="prose" data-lang-block="en">
-        <h1>Terms &amp; Conditions</h1>
-        <p><strong>Last updated: 14 December 2026</strong></p>
-        <p>Accessible Games Pro is made and run by Vishal Sharma India, Delhi, India. By installing or using the app, or by using this website, you agree to these terms.</p>
-
-        <h2>Using the app</h2>
-        <ul>
-          <li>The app is free to download and free to use.</li>
-          <li>Install it from the download link on this website. The app is given as an APK file outside Google Play, so Android will ask you to allow installs from that source.</li>
-          <li>Offline games work without internet. Rooms, messages and voice chat need internet.</li>
+      <section id="terms-audio" aria-labelledby="terms-audio-title">
+        <h2 id="terms-audio-title">Listen to the terms</h2>
+        <p>Choose a recording in Hindi, English or Urdu.</p>
+        <ul class="terms-players" role="list">
+          <li class="terms-player">
+            <audio controls preload="none" src="assets/terms-hi.mp3" aria-label="Terms audio in Hindi"></audio>
+            <button type="button" class="btn btn-secondary" aria-describedby="terms-status-hi" hidden>Play in Hindi</button>
+            <span class="terms-player-status" id="terms-status-hi" hidden>Ready to play</span>
+            <span class="sr-only" role="status" aria-atomic="true"></span>
+          </li>
+          <li class="terms-player">
+            <audio controls preload="none" src="assets/terms-en.mp3" aria-label="Terms audio in English"></audio>
+            <button type="button" class="btn btn-secondary" aria-describedby="terms-status-en" hidden>Play in English</button>
+            <span class="terms-player-status" id="terms-status-en" hidden>Ready to play</span>
+            <span class="sr-only" role="status" aria-atomic="true"></span>
+          </li>
+          <li class="terms-player">
+            <audio controls preload="none" src="assets/terms-ur.mp3" aria-label="Terms audio in Urdu"></audio>
+            <button type="button" class="btn btn-secondary" aria-describedby="terms-status-ur" hidden>Play in Urdu</button>
+            <span class="terms-player-status" id="terms-status-ur" hidden>Ready to play</span>
+            <span class="sr-only" role="status" aria-atomic="true"></span>
+          </li>
         </ul>
+      </section>
 
-        <h2>Your account</h2>
-        <ul>
-          <li>You sign in with your Google account, and you are responsible for what happens on that account.</li>
-          <li>Keep one account for yourself. Do not use someone else's account.</li>
-          <li>You can change your name once every three days.</li>
-        </ul>
-
-        <h2>Behave with respect</h2>
-        <ul>
-          <li>Rooms and voice chat are shared with other people. Do not harass, threaten or abuse anyone.</li>
-          <li>Do not share another person's private information.</li>
-          <li>Do not record or share someone else's voice without their permission.</li>
-          <li>Do not send content that is illegal, hateful or harmful.</li>
-        </ul>
-
-        <h2>What we may do</h2>
-        <ul>
-          <li>If someone breaks these rules, we may block or suspend that account. Online features stop for that account; offline games keep working.</li>
-          <li>We may stop online features for a short time for maintenance or for an update. The app shows a message when this happens.</li>
-        </ul>
-
-        <h2>Your content</h2>
-        <p>What you write or say in the app stays yours. By sending it, you allow it to be shown to the people in the room or chat you sent it to.</p>
-
-        <h2>Voice chat</h2>
-        <p>Voice chat is live. The people in the room hear you while your microphone is on, and the app shows when your microphone is on.</p>
-
-        <h2>Changes and availability</h2>
-        <p>Features can be added, changed or removed as the app develops. We try to keep the app working on old and new phones, but we cannot promise that every phone will run every version.</p>
-
-        <h2>No warranty</h2>
-        <p>The app is provided as it is. We try to fix every problem that is reported to us by email, but we cannot promise that the app will always work without errors.</p>
-
-        <h2>Changes to these terms</h2>
-        <p>If these terms change, the date at the top of this page changes with them.</p>
-
-        <h2>Contact</h2>
-        <p>Write to <a href="mailto:vishalvip308@gmail.com">vishalvip308@gmail.com</a> with any question about these terms.</p>
+      <article class="prose terms-copy" data-lang-block="en" lang="en" dir="ltr">
+        <h2>Welcome</h2>
+        <p>Welcome to Accessible Games Pro. This app is made for players who want to play but cannot see. Our aim is that every player is treated with respect and can enjoy the game without any hindrance. Some rules have been made so that this place stays safe for you and for every other player. Please read or listen to them. Continuing to use the app means you agree to these rules.</p>
+        <h2><bdi dir="ltr">1.</bdi> Acceptance and agreement</h2>
+        <p>Please read or listen to these rules carefully. Opening the app, playing, or creating an account in it means you agree to all of these rules. If you do not agree, please do not use the app.</p>
+        <h2><bdi dir="ltr">2.</bdi> Account and eligibility</h2>
+        <p>There will be one account per person. An account cannot be given, sold or shared with another person. You are responsible for everything that happens from your account, so keep it safe and do not share your details with anyone.</p>
+        <h2><bdi dir="ltr">3.</bdi> Conduct and respect</h2>
+        <p>This app is made for blind and visually impaired players, and every player here must be respected. In rooms, chats and voice chat, treat everyone the way you would want to be treated. Mocking anyone, teasing them, or making fun of anyone's disability will not be accepted in any form.</p>
+        <h2><bdi dir="ltr">4.</bdi> Prohibited acts</h2>
+        <p>The following are completely forbidden: foul language, threats, insults, harassment or abuse of any kind. Misuse of another person's identity, name or account. Taking unfair advantage of a technical fault in the app, attempting to hack, or damaging the app or its servers. Sending content that is illegal, insulting, or that violates the rights of others. Sharing another user's private information without their consent.</p>
+        <h2><bdi dir="ltr">5.</bdi> Responsibility for content</h2>
+        <p>You are responsible for everything you send through chat or by any other means. You confirm that what you send is yours or that you have permission to send it. Sending someone else's work, voice or picture without permission is a violation of their rights.</p>
+        <h2><bdi dir="ltr">6.</bdi> Right to act</h2>
+        <p>If any player breaks these rules, the developer may, without prior notice, warn them, remove their content, suspend their account, ban it permanently, or delete it for ever. In serious cases such as threats, harassment, fraud or any illegal activity, the developer may also take appropriate legal action.</p>
+        <h2><bdi dir="ltr">7.</bdi> Intellectual property and copyright</h2>
+        <p>The app, its name, design, interface, sound pack, graphics, content and code are the developer's property and are protected by copyright law. Using, copying, redistributing, selling or commercially using any of them in any form without written permission is forbidden.</p>
+        <h2><bdi dir="ltr">8.</bdi> Tampering with the code and content</h2>
+        <p>Opening the app, decompiling it, reverse engineering it, or by any other means changing, extracting, copying or using its code, sound pack, interface, graphics or any part of it anywhere else is completely forbidden. Doing so is a copyright violation and legal action may be taken.</p>
+        <h2><bdi dir="ltr">9.</bdi> Availability and changes</h2>
+        <p>The app is provided as it is. The developer may add, change or remove features at any time, and may pause the service temporarily for maintenance or improvement. We try to keep the service running at all times, but it cannot be guaranteed to be available at every moment.</p>
+        <h2><bdi dir="ltr">10.</bdi> Limitation of liability</h2>
+        <p>The developer is not responsible for any indirect loss, loss of data or interruption of service caused by using the app or by being unable to use it.</p>
+        <h2><bdi dir="ltr">11.</bdi> Changes to these terms</h2>
+        <p>These terms may be updated from time to time. Whenever there is a change, the new terms will appear in the app. Continuing to use the app after an update means you accept the changed terms.</p>
+        <h2><bdi dir="ltr">12.</bdi> Contact</h2>
+        <p>For any question, complaint or suggestion, contact the developer through the Contact us option in the app. We read every message.</p>
       </article>
-
-      <article class="prose" data-lang-block="hi" hidden>
-        <h1>नियम और शर्तें</h1>
-        <p><strong>आखिरी बार बदले: 14 दिसंबर 2026</strong></p>
-        <p>Accessible Games Pro को विशाल शर्मा इंडिया, दिल्ली, भारत बनाते और चलाते हैं। ऐप इंस्टॉल करके या इस्तेमाल करके, या यह वेबसाइट इस्तेमाल करके, आप इन शर्तों से सहमत होते हैं।</p>
-
-        <h2>ऐप का इस्तेमाल</h2>
-        <ul>
-          <li>ऐप डाउनलोड करना और इस्तेमाल करना मुफ़्त है।</li>
-          <li>इसे इस वेबसाइट के डाउनलोड लिंक से इंस्टॉल करें। ऐप Google Play के बाहर APK फ़ाइल के रूप में दिया जाता है, इसलिए Android उस स्रोत से इंस्टॉल की अनुमति माँगेगा।</li>
-          <li>ऑफ़लाइन गेम बिना इंटरनेट चलते हैं। रूम, मैसेज और वॉइस चैट के लिए इंटरनेट चाहिए।</li>
-        </ul>
-
-        <h2>आपका खाता</h2>
-        <ul>
-          <li>आप अपने Google खाते से साइन इन करते हैं और उस खाते पर होने वाले काम के लिए आप ज़िम्मेदार हैं।</li>
-          <li>एक खाता अपने लिए रखें। किसी दूसरे का खाता इस्तेमाल न करें।</li>
-          <li>आप हर तीन दिन में एक बार नाम बदल सकते हैं।</li>
-        </ul>
-
-        <h2>इज़्ज़त से पेश आइए</h2>
-        <ul>
-          <li>रूम और वॉइस चैट दूसरे लोगों के साथ साझा हैं। किसी को परेशान न करें, धमकाएँ नहीं, गाली न दें।</li>
-          <li>किसी दूसरे की निजी जानकारी साझा न करें।</li>
-          <li>किसी की आवाज़ उनकी अनुमति के बिना रिकॉर्ड या साझा न करें।</li>
-          <li>गैरकानूनी, नफ़रत भरा या नुकसान पहुँचाने वाला कुछ न भेजें।</li>
-        </ul>
-
-        <h2>हम क्या कर सकते हैं</h2>
-        <ul>
-          <li>अगर कोई इन नियमों को तोड़ता है, तो हम उस खाते को बंद या कुछ समय के लिए रोक सकते हैं। उस खाते के लिए ऑनलाइन सुविधाएँ बंद हो जाती हैं, ऑफ़लाइन गेम चलते रहते हैं।</li>
-          <li>मेंटेनेंस या अपडेट के लिए हम ऑनलाइन सुविधाएँ थोड़ी देर के लिए रोक सकते हैं। ऐसा होने पर ऐप में संदेश दिखता है।</li>
-        </ul>
-
-        <h2>आपका कंटेंट</h2>
-        <p>ऐप में आप जो लिखते या बोलते हैं, वह आपका ही रहता है। भेजने पर आप उसे उसी रूम या चैट के लोगों को दिखाने की अनुमति देते हैं।</p>
-
-        <h2>वॉइस चैट</h2>
-        <p>वॉइस चैट लाइव होती है। जब तक आपका माइक्रोफ़ोन चालू है, रूम के लोग आपको सुनते हैं, और ऐप दिखाता है कि आपका माइक्रोफ़ोन चालू है।</p>
-
-        <h2>बदलाव और उपलब्धता</h2>
-        <p>ऐप बढ़ने के साथ सुविधाएँ जुड़ सकती हैं, बदल सकती हैं या हट सकती हैं। हम पुराने और नए फ़ोन पर ऐप चलाने की कोशिश करते हैं, लेकिन यह वादा नहीं कर सकते कि हर फ़ोन पर हर वर्ज़न चलेगा।</p>
-
-        <h2>कोई गारंटी नहीं</h2>
-        <p>ऐप जैसा है वैसा दिया जाता है। ईमेल पर बताई गई हर गड़बड़ ठीक करने की हम कोशिश करते हैं, लेकिन यह वादा नहीं कर सकते कि ऐप हमेशा बिना गड़बड़ चलेगा।</p>
-
-        <h2>शर्तों में बदलाव</h2>
-        <p>अगर ये शर्तें बदलेंगी, तो ऊपर लिखी तारीख भी बदलेगी।</p>
-
-        <h2>संपर्क</h2>
-        <p>इन शर्तों के किसी भी सवाल के लिए <a href="mailto:vishalvip308@gmail.com">vishalvip308@gmail.com</a> पर लिखिए।</p>
+      <article class="prose terms-copy" data-lang-block="hi" lang="hi" dir="ltr" hidden>
+        <h2>स्वागत है</h2>
+        <p><bdi lang="en">Accessible Games Pro</bdi> में आपका स्वागत है। यह ऐप उन खिलाड़ियों के लिए बनाया गया है जो खेलना चाहते हैं, पर देख नहीं सकते। हमारा उद्देश्य है कि हर खिलाड़ी को सम्मान मिले और खेल का आनंद बिना किसी रुकावट के मिले। यह जगह आपके और बाकी सभी खिलाड़ियों के लिए सुरक्षित बनी रहे, इसलिए कुछ नियम बनाए गए हैं। इन्हें पढ़िए या सुनिए। ऐप का उपयोग जारी रखने का अर्थ है कि आप इन नियमों से सहमत हैं।</p>
+        <h2><bdi dir="ltr">1.</bdi> स्वीकृति और सहमति</h2>
+        <p>ये नियम ध्यान से पढ़िए या सुनिए। ऐप को खोलने, खेलने या उसमें खाता बनाने का अर्थ है कि आप इन सभी नियमों से सहमत हैं। यदि आप सहमत नहीं हैं, तो कृपया ऐप का उपयोग न करें।</p>
+        <h2><bdi dir="ltr">2.</bdi> खाता और योग्यता</h2>
+        <p>एक व्यक्ति के नाम पर एक ही खाता बनेगा। खाता किसी दूसरे व्यक्ति को दिया, बेचा या साझा नहीं किया जा सकता। आपके खाते से होने वाली हर गतिविधि की जिम्मेदारी आपकी है, इसलिए अपना खाता सुरक्षित रखें और अपनी जानकारी किसी के साथ साझा न करें।</p>
+        <h2><bdi dir="ltr">3.</bdi> आचरण और सम्मान</h2>
+        <p>यह ऐप दृष्टिबाधित खिलाड़ियों के लिए बना है और यहाँ हर खिलाड़ी का सम्मान जरूरी है। रूम, चैट और वॉइस चैट में सभी के साथ वैसा ही व्यवहार कीजिए जैसा आप अपने लिए चाहते हैं। किसी की मजाक बनाना, चिढ़ाना या किसी की अक्षमता का मजाक उड़ाना किसी भी रूप में स्वीकार नहीं किया जाएगा।</p>
+        <h2><bdi dir="ltr">4.</bdi> निषिद्ध कार्य</h2>
+        <p>निम्न कार्य पूर्णतः प्रतिबंधित हैं: गाली-गलौज, धमकी, अपमान, उत्पीड़न या किसी भी प्रकार का दुर्व्यवहार; किसी अन्य व्यक्ति की पहचान, नाम या खाते का दुरुपयोग; ऐप की तकनीकी खराबी का अनुचित लाभ उठाना, हैकिंग का प्रयास, या ऐप अथवा सर्वर को क्षति पहुँचाना; अवैध, अपमानजनक या दूसरों के अधिकारों का उल्लंघन करने वाली सामग्री भेजना; किसी अन्य उपयोगकर्ता की निजी जानकारी उसकी सहमति के बिना साझा करना।</p>
+        <h2><bdi dir="ltr">5.</bdi> सामग्री की जिम्मेदारी</h2>
+        <p>चैट या किसी अन्य माध्यम से आप जो भी भेजते हैं, उसके लिए आप स्वयं उत्तरदायी हैं। आप पुष्टि करते हैं कि भेजी गई सामग्री आपकी है या उसे भेजने की आपको अनुमति है। किसी और की रचना, आवाज़ या तस्वीर बिना अनुमति भेजना उसके अधिकारों का उल्लंघन है।</p>
+        <h2><bdi dir="ltr">6.</bdi> कार्रवाई का अधिकार</h2>
+        <p>यदि कोई खिलाड़ी इन नियमों का उल्लंघन करता है, तो डेवलपर बिना पूर्व सूचना के उसे चेतावनी दे सकता है, उसकी सामग्री हटा सकता है, उसका खाता निलंबित कर सकता है, स्थायी रूप से प्रतिबंधित कर सकता है या हमेशा के लिए डिलीट कर सकता है। धमकी, उत्पीड़न, धोखाधड़ी या किसी अवैध गतिविधि जैसे गंभीर मामलों में डेवलपर उपयुक्त कानूनी कार्रवाई भी कर सकता है।</p>
+        <h2><bdi dir="ltr">7.</bdi> बौद्धिक संपदा और कॉपीराइट</h2>
+        <p>ऐप, उसका नाम, डिज़ाइन, इंटरफेस, साउंड पैक, ग्राफिक्स, सामग्री और कोड डेवलपर की संपत्ति हैं और कॉपीराइट कानूनों से संरक्षित हैं। इनका किसी भी रूप में उपयोग, नकल, पुनर्वितरण, बिक्री या व्यावसायिक उपयोग बिना लिखित अनुमति प्रतिबंधित है।</p>
+        <h2><bdi dir="ltr">8.</bdi> कोड और सामग्री से छेड़छाड़</h2>
+        <p>ऐप को खोलकर, डीकंपाइल करके, उलटा इंजीनियर करके या किसी भी अन्य तरीके से उसके कोड, साउंड पैक, इंटरफेस, ग्राफिक्स या किसी भी हिस्से को बदलना, निकालना, कॉपी करना या कहीं और इस्तेमाल करना पूर्णतः प्रतिबंधित है। ऐसा करना कॉपीराइट का उल्लंघन है और इस पर कानूनी कार्रवाई की जा सकती है।</p>
+        <h2><bdi dir="ltr">9.</bdi> उपलब्धता और परिवर्तन</h2>
+        <p>ऐप जैसा है वैसा प्रदान किया गया है। डेवलपर किसी भी समय फीचर्स जोड़, बदल या हटा सकता है, और रखरखाव या सुधार के लिए सेवा अस्थायी रूप से रोक सकता है। हम कोशिश करते हैं कि सेवा हमेशा चले, पर हर समय उपलब्ध रहे, इसकी गारंटी नहीं दी जा सकती।</p>
+        <h2><bdi dir="ltr">10.</bdi> उत्तरदायित्व की सीमा</h2>
+        <p>डेवलपर ऐप के उपयोग या उपयोग न हो पाने से होने वाली किसी भी अप्रत्यक्ष हानि, डेटा हानि या सेवा व्यवधान के लिए उत्तरदायी नहीं होगा।</p>
+        <h2><bdi dir="ltr">11.</bdi> नियमों में परिवर्तन</h2>
+        <p>ये नियम समय-समय पर अपडेट किए जा सकते हैं। जब भी कोई बदलाव होगा, ऐप में नए नियम दिखाई देंगे। अपडेट के बाद ऐप का उपयोग जारी रखने का अर्थ है कि आप संशोधित नियमों से सहमत हैं।</p>
+        <h2><bdi dir="ltr">12.</bdi> संपर्क</h2>
+        <p>किसी भी प्रश्न, शिकायत या सुझाव के लिए ऐप के <bdi lang="en">Contact us</bdi> विकल्प से डेवलपर से संपर्क करें। हम हर संदेश पढ़ते हैं।</p>
       </article>
-
-      <article class="prose" data-lang-block="ur" hidden>
-        <h1>شرائط و ضوابط</h1>
-        <p><strong>آخری تبدیلی: 14 دسمبر 2026</strong></p>
-        <p>Accessible Games Pro کو وشال شرما انڈیا، دہلی، بھارت بناتے اور چلاتے ہیں۔ ایپ انسٹال کر کے یا استعمال کر کے، یا یہ ویب سائٹ استعمال کر کے، آپ ان شرائط سے متفق ہوتے ہیں۔</p>
-
-        <h2>ایپ کا استعمال</h2>
-        <ul>
-          <li>ایپ ڈاؤن لوڈ کرنا اور استعمال کرنا مفت ہے۔</li>
-          <li>اسے اس ویب سائٹ کے ڈاؤن لوڈ لنک سے انسٹال کریں۔ ایپ Google Play سے باہر APK فائل کی صورت میں دی جاتی ہے، اس لیے Android اُس ذریعے سے انسٹال کی اجازت مانگے گا۔</li>
-          <li>آف لائن گیمز بغیر انٹرنیٹ چلتے ہیں۔ رومز، پیغامات اور وائس چیٹ کے لیے انٹرنیٹ چاہیے۔</li>
-        </ul>
-
-        <h2>آپ کا اکاؤنٹ</h2>
-        <ul>
-          <li>آپ اپنے Google اکاؤنٹ سے سائن اِن کرتے ہیں اور اُس اکاؤنٹ پر ہونے والے کام کے ذمہ دار آپ ہیں۔</li>
-          <li>ایک اکاؤنٹ اپنے لیے رکھیں۔ کسی دوسرے کا اکاؤنٹ استعمال نہ کریں۔</li>
-          <li>آپ ہر تین دن میں ایک بار نام بدل سکتے ہیں۔</li>
-        </ul>
-
-        <h2>عزت سے پیش آئیں</h2>
-        <ul>
-          <li>رومز اور وائس چیٹ دوسرے لوگوں کے ساتھ مشترک ہیں۔ کسی کو پریشان نہ کریں، دھمکائیں نہیں، گالی نہ دیں۔</li>
-          <li>کسی دوسرے کی ذاتی معلومات شیئر نہ کریں۔</li>
-          <li>کسی کی آواز اُن کی اجازت کے بغیر ریکارڈ یا شیئر نہ کریں۔</li>
-          <li>غیر قانونی، نفرت بھرا یا نقصان پہنچانے والا کچھ نہ بھیجیں۔</li>
-        </ul>
-
-        <h2>ہم کیا کر سکتے ہیں</h2>
-        <ul>
-          <li>اگر کوئی ان قواعد کو توڑے، تو ہم اُس اکاؤنٹ کو بند یا کچھ وقت کے لیے روک سکتے ہیں۔ اُس اکاؤنٹ کے لیے آن لائن سہولتیں بند ہو جاتی ہیں، آف لائن گیمز چلتے رہتے ہیں۔</li>
-          <li>مینٹیننس یا اپ ڈیٹ کے لیے ہم آن لائن سہولتیں تھوڑی دیر کے لیے روک سکتے ہیں۔ ایسا ہونے پر ایپ میں پیغام دکھتا ہے۔</li>
-        </ul>
-
-        <h2>آپ کا مواد</h2>
-        <p>ایپ میں آپ جو لکھتے یا بولتے ہیں، وہ آپ کا ہی رہتا ہے۔ بھیجنے پر آپ اُسے اسی روم یا چیٹ کے لوگوں کو دکھانے کی اجازت دیتے ہیں۔</p>
-
-        <h2>وائس چیٹ</h2>
-        <p>وائس چیٹ لائیو ہوتی ہے۔ جب تک آپ کا مائیکروفون چالو ہے، روم کے لوگ آپ کو سنتے ہیں، اور ایپ دکھاتی ہے کہ آپ کا مائیکروفون چالو ہے۔</p>
-
-        <h2>تبدیلیاں اور دستیابی</h2>
-        <p>ایپ بڑھنے کے ساتھ سہولتیں جڑ سکتی ہیں، بدل سکتی ہیں یا ہٹ سکتی ہیں۔ ہم پرانے اور نئے فونز پر ایپ چلانے کی کوشش کرتے ہیں، لیکن یہ وعدہ نہیں کر سکتے کہ ہر فون پر ہر ورژن چلے گا۔</p>
-
-        <h2>کوئی ضمانت نہیں</h2>
-        <p>ایپ جیسی ہے ویسی دی جاتی ہے۔ ای میل پر بتائی گئی ہر خرابی ٹھیک کرنے کی ہم کوشش کرتے ہیں، لیکن یہ وعدہ نہیں کر سکتے کہ ایپ ہمیشہ بغیر خرابی چلے گی۔</p>
-
-        <h2>شرائط میں تبدیلی</h2>
-        <p>اگر یہ شرائط بدلیں تو اوپر لکھی تاریخ بھی بدل جائے گی۔</p>
-
-        <h2>رابطہ</h2>
-        <p>ان شرائط کے کسی بھی سوال کے لیے <a href="mailto:vishalvip308@gmail.com">vishalvip308@gmail.com</a> پر لکھیں۔</p>
+      <article class="prose terms-copy" data-lang-block="ur" lang="ur" dir="rtl" hidden>
+        <h2>خوش آمدید</h2>
+        <p>ایکسیسبل گیمز پرو میں آپ کا خوش آمدید۔ یہ ایپ ان کھلاڑیوں کے لیے بنائی گئی ہے جو کھیلنا چاہتے ہیں مگر دیکھ نہیں سکتے۔ ہمارا مقصد یہ ہے کہ ہر کھلاڑی کو عزت ملے اور کھیل کا مزہ بغیر کسی رکاوٹ کے ملے۔ یہ جگہ آپ اور باقی سب کھلاڑیوں کے لیے محفوظ رہے، اسی لیے کچھ اصول بنائے گئے ہیں۔ انہیں پڑھیں یا سنیں۔ ایپ کا استعمال جاری رکھنے کا مطلب ہے کہ آپ ان اصولوں سے متفق ہیں۔</p>
+        <h2><bdi dir="ltr">1.</bdi> قبولیت اور اتفاق</h2>
+        <p>یہ اصول غور سے پڑھیں یا سنیں۔ ایپ کھولنے، کھیلنے یا اس میں اکاؤنٹ بنانے کا مطلب ہے کہ آپ ان تمام اصولوں سے متفق ہیں۔ اگر آپ متفق نہیں ہیں تو براہ کرم ایپ استعمال نہ کریں۔</p>
+        <h2><bdi dir="ltr">2.</bdi> اکاؤنٹ اور اہلیت</h2>
+        <p>ایک شخص کے نام پر ایک ہی اکاؤنٹ بنے گا۔ اکاؤنٹ کسی دوسرے شخص کو دیا، بیچا یا شیئر نہیں کیا جا سکتا۔ آپ کے اکاؤنٹ سے ہونے والی ہر سرگرمی کی ذمہ داری آپ کی ہے، اس لیے اپنا اکاؤنٹ محفوظ رکھیں اور اپنی معلومات کسی کے ساتھ شیئر نہ کریں۔</p>
+        <h2><bdi dir="ltr">3.</bdi> رویہ اور احترام</h2>
+        <p>یہ ایپ نابینا کھلاڑیوں کے لیے بنائی گئی ہے اور یہاں ہر کھلاڑی کا احترام ضروری ہے۔ کمرے، چیٹ اور وائس چیٹ میں سب سے ویسا ہی سلوک کریں جیسا آپ اپنے لیے چاہتے ہیں۔ کسی کا مذاق اڑانا، چھیڑنا یا کسی کی معذوری کا مذاق اڑانا کسی بھی شکل میں قبول نہیں کیا جائے گا۔</p>
+        <h2><bdi dir="ltr">4.</bdi> ممنوعہ اعمال</h2>
+        <p>درج ذیل اعمال مکمل طور پر ممنوع ہیں: گالی گلوچ، دھمکی، بے عزتی، ہراسانی یا کسی بھی قسم کی بدسلوکی۔ کسی دوسرے شخص کی شناخت، نام یا اکاؤنٹ کا غلط استعمال۔ ایپ کی تکنیکی خرابی کا ناجائز فائدہ اٹھانا، ہیکنگ کی کوشش، یا ایپ یا سرور کو نقصان پہنچانا۔ غیر قانونی، توہین آمیز یا دوسروں کے حقوق کی خلاف ورزی کرنے والا مواد بھیجنا۔ کسی دوسرے صارف کی ذاتی معلومات اس کی اجازت کے بغیر شیئر کرنا۔</p>
+        <h2><bdi dir="ltr">5.</bdi> مواد کی ذمہ داری</h2>
+        <p>چیٹ یا کسی اور ذریعے سے آپ جو بھی بھیجیں، اس کے آپ خود ذمہ دار ہیں۔ آپ تصدیق کرتے ہیں کہ بھیجا گیا مواد آپ کا ہے یا اسے بھیجنے کی آپ کو اجازت ہے۔ کسی اور کی تخلیق، آواز یا تصویر بغیر اجازت بھیجنا اس کے حقوق کی خلاف ورزی ہے۔</p>
+        <h2><bdi dir="ltr">6.</bdi> کارروائی کا حق</h2>
+        <p>اگر کوئی کھلاڑی ان اصولوں کی خلاف ورزی کرتا ہے تو ڈویلپر بغیر پیشگی اطلاع کے اسے تنبیہ دے سکتا ہے، اس کا مواد ہٹا سکتا ہے، اس کا اکاؤنٹ معطل کر سکتا ہے، مستقل پابندی لگا سکتا ہے یا ہمیشہ کے لیے ڈیلیٹ کر سکتا ہے۔ دھمکی، ہراسانی، دھوکہ دہی یا کسی غیر قانونی سرگرمی جیسے سنگین معاملات میں ڈویلپر مناسب قانونی کارروائی بھی کر سکتا ہے۔</p>
+        <h2><bdi dir="ltr">7.</bdi> دانشورانہ ملکیت اور کاپی رائٹ</h2>
+        <p>ایپ، اس کا نام، ڈیزائن، انٹرفیس، ساؤنڈ پیک، گرافکس، مواد اور کوڈ ڈویلپر کی ملکیت ہیں اور کاپی رائٹ قوانین سے محفوظ ہیں۔ ان کا کسی بھی شکل میں استعمال، نقل، دوبارہ تقسیم، فروخت یا تجارتی استعمال تحریری اجازت کے بغیر ممنوع ہے۔</p>
+        <h2><bdi dir="ltr">8.</bdi> کوڈ اور مواد کے ساتھ چھیڑ چھاڑ</h2>
+        <p>ایپ کو کھول کر، ڈی کمپائل کر کے، ریورس انجینئر کر کے یا کسی بھی دوسرے طریقے سے اس کے کوڈ، ساؤنڈ پیک، انٹرفیس، گرافکس یا کسی بھی حصے کو بدلنا، نکالنا، نقل کرنا یا کہیں اور استعمال کرنا مکمل طور پر ممنوع ہے۔ ایسا کرنا کاپی رائٹ کی خلاف ورزی ہے اور اس پر قانونی کارروائی کی جا سکتی ہے۔</p>
+        <h2><bdi dir="ltr">9.</bdi> دستیابی اور تبدیلی</h2>
+        <p>ایپ جیسی ہے ویسی ہی فراہم کی گئی ہے۔ ڈویلپر کسی بھی وقت فیچرز شامل، بدل یا ہٹا سکتا ہے، اور دیکھ بھال یا بہتری کے لیے سروس عارضی طور پر روک سکتا ہے۔ ہم کوشش کرتے ہیں کہ سروس ہمیشہ چلتی رہے، مگر ہر وقت دستیاب رہنے کی ضمانت نہیں دی جا سکتی۔</p>
+        <h2><bdi dir="ltr">10.</bdi> ذمہ داری کی حد</h2>
+        <p>ڈویلپر ایپ کے استعمال یا استعمال نہ ہو پانے سے ہونے والے کسی بھی بالواسطہ نقصان، ڈیٹا کے نقصان یا سروس کی رکاوٹ کا ذمہ دار نہیں ہوگا۔</p>
+        <h2><bdi dir="ltr">11.</bdi> اصولوں میں تبدیلی</h2>
+        <p>یہ اصول وقتاً فوقتاً اپ ڈیٹ کیے جا سکتے ہیں۔ جب بھی کوئی تبدیلی ہوگی، ایپ میں نئے اصول دکھائی دیں گے۔ اپ ڈیٹ کے بعد ایپ کا استعمال جاری رکھنے کا مطلب ہے کہ آپ تبدیل شدہ اصولوں سے متفق ہیں۔</p>
+        <h2><bdi dir="ltr">12.</bdi> رابطہ</h2>
+        <p>کسی بھی سوال، شکایت یا مشورے کے لیے ایپ کے <bdi lang="en">Contact us</bdi> آپشن سے ڈویلپر سے رابطہ کریں۔ ہم ہر پیغام پڑھتے ہیں۔</p>
       </article>
 
       <p><a class="btn btn-secondary" href="index.html" data-i18n="back.home">Back to the home page</a></p>
@@ -251,5 +231,112 @@
   </form>
 </dialog>
 
+<script>
+(() => {
+  const strings = {
+    en: {
+      heading: 'Listen to the terms',
+      intro: 'Choose a recording in Hindi, English or Urdu.',
+      names: ['Hindi', 'English', 'Urdu'],
+      play: n => `Play in ${n}`, pause: n => `Pause ${n} audio`,
+      states: ['Ready to play', 'Loading', 'Playing', 'Paused', 'Finished', 'Could not play. Try again.']
+    },
+    hi: {
+      heading: 'नियम और शर्तें सुनें',
+      intro: 'हिंदी, अंग्रेज़ी या उर्दू में ऑडियो चुनें।',
+      names: ['हिंदी', 'अंग्रेज़ी', 'उर्दू'],
+      play: n => `${n} में सुनें`, pause: n => `${n} ऑडियो रोकें`,
+      states: ['सुनने के लिए तैयार', 'लोड हो रहा है', 'चल रहा है', 'रुका हुआ है', 'समाप्त', 'ऑडियो नहीं चला। फिर से कोशिश करें।']
+    },
+    ur: {
+      heading: 'شرائط و ضوابط سنیں',
+      intro: 'ہندی، انگریزی یا اردو میں آڈیو منتخب کریں۔',
+      names: ['ہندی', 'انگریزی', 'اردو'],
+      play: n => `${n} میں سنیں`, pause: n => `${n} آڈیو روکیں`,
+      states: ['سننے کے لیے تیار', 'لوڈ ہو رہا ہے', 'چل رہا ہے', 'رکا ہوا ہے', 'ختم', 'آڈیو نہیں چل سکی۔ دوبارہ کوشش کریں۔']
+    }
+  };
+  const [ready, loading, playing, paused, finished, failed] = [0, 1, 2, 3, 4, 5];
+  const panel = document.getElementById('terms-audio');
+  const rows = Array.from(panel.querySelectorAll('li'), (row, index) => ({
+    row, index, audio: row.querySelector('audio'), state: ready, attempt: 0,
+    button: row.querySelector('button'), status: row.querySelector('.terms-player-status'),
+    live: row.querySelector('[role="status"]')
+  }));
+  let selected = null;
+  const getCopy = () => strings[document.documentElement.lang] || strings.en;
+
+  function render(item) {
+    const copy = getCopy();
+    const name = copy.names[item.index];
+    const busy = item.state === loading || item.state === playing;
+    item.button.textContent = (busy ? copy.pause : copy.play)(name);
+    item.status.textContent = copy.states[item.state];
+  }
+
+  function setState(item, state) {
+    if (item.state === state) return;
+    item.state = state;
+    render(item);
+    const copy = getCopy();
+    item.live.textContent = `${copy.names[item.index]}: ${copy.states[state]}`;
+  }
+
+  function translate() {
+    const copy = getCopy();
+    panel.querySelector('h2').textContent = copy.heading;
+    panel.querySelector('p').textContent = copy.intro;
+    for (const item of rows) {
+      item.live.textContent = '';
+      render(item);
+    }
+    const title = document.querySelector('main h1:not([hidden])');
+    if (title) document.title = title.textContent;
+  }
+
+  for (const item of rows) {
+    const { audio, button, status } = item;
+    button.addEventListener('click', () => {
+      if (item.state === loading || item.state === playing) {
+        item.attempt++;
+        audio.pause();
+        setState(item, paused);
+        return;
+      }
+      if (selected && selected !== item) {
+        selected.attempt++;
+        selected.audio.pause();
+        if (selected.state === loading || selected.state === playing) setState(selected, paused);
+      }
+      selected = item;
+      if (item.state === failed) audio.load();
+      if (audio.ended) audio.currentTime = 0;
+      const attempt = ++item.attempt;
+      setState(item, loading);
+      audio.play().catch(() => {
+        if (attempt === item.attempt) setState(item, failed);
+      });
+    });
+    audio.addEventListener('playing', () => {
+      if (selected === item && !audio.paused) setState(item, playing);
+    });
+    audio.addEventListener('waiting', () => {
+      if (selected === item && !audio.paused) setState(item, loading);
+    });
+    audio.addEventListener('pause', () => {
+      if (audio.paused && !audio.ended && (item.state === loading || item.state === playing)) setState(item, paused);
+    });
+    audio.addEventListener('ended', () => setState(item, finished));
+    audio.addEventListener('error', () => {
+      if (selected === item && audio.error) setState(item, failed);
+    });
+    audio.controls = false;
+    button.hidden = false;
+    status.hidden = false;
+  }
+  translate();
+  document.addEventListener('agp:langchange', translate);
+})();
+</script>
 </body>
 </html>

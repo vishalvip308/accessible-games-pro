@@ -30,13 +30,16 @@ export function isConfigured() {
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
   apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk",
-  version: "5.7.52",
-  versionCode: 72,
+  version: "5.7.62",
+  versionCode: 87,
+  releaseDate: "2026-12-16",
+  sizeBytes: 26203321,
+  sha256: "fba6140587b43b4c261311fc1feeb865e4c22039b9105674737058032691c993",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "एक्सेसिबिलिटी और बेहतर की गई है।",
-    en: "Accessibility has been improved.",
-    ur: "ایکسیسبلٹی کو مزید بہتر بنایا گیا ہے۔"
+    hi: "नया साउंड का अनुभव अब इस्तेमाल कर सकते हैं!\nएक्सेसिबिलिटी और बेहतर बनाई गई है।\nसभी बग्स और समस्याओं में सुधार किया गया है।",
+    en: "",
+    ur: ""
   }
 };
 

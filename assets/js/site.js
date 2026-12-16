@@ -190,8 +190,8 @@ function renderDownload() {
   const notesBody = qs("#notes-text");
   const releaseList = qs("#release-list");
   if (notesBody) {
-    const notes = state.settings.notes || {};
-    const text = behind ? "" : (notes[getLang()] || notes.en || notes.hi || notes.ur || "");
+    const notes = (behind ? siteDefaults.notes : state.settings.notes) || {};
+    const text = notes[getLang()] || notes.en || notes.hi || notes.ur || "";
     const lines = String(text || "").split("\n").map((line) => line.trim()).filter(Boolean);
     if (lines.length && releaseList) {
       /* The published release notes replace the list built into the page,

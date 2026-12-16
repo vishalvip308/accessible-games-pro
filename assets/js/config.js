@@ -38,8 +38,8 @@ export const siteDefaults = {
   contactEmail: "vishalvip308@gmail.com",
   notes: {
     hi: "नया साउंड का अनुभव अब इस्तेमाल कर सकते हैं!\nएक्सेसिबिलिटी और बेहतर बनाई गई है।\nसभी बग्स और समस्याओं में सुधार किया गया है।",
-    en: "",
-    ur: ""
+    en: "Enjoy the new sound experience now!\nAccessibility has been improved.\nImprovements have been made across all bugs and issues.",
+    ur: "اب نئے ساؤنڈ کے تجربے سے لطف اٹھائیں!\nایکسیسبلٹی کو مزید بہتر بنایا گیا ہے۔\nتمام بگز اور مسائل میں بہتری کی گئی ہے۔"
   }
 };
 

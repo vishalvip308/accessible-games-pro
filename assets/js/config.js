@@ -29,17 +29,17 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.63.apk",
-  version: "5.7.63",
-  versionCode: 88,
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.64.apk",
+  version: "5.7.64",
+  versionCode: 89,
   releaseDate: "2026-12-16",
   sizeBytes: 26190834,
-  sha256: "410dd21f01a43dbc98f009504c6db8be75fadd86a05217f516376fd0450a5169",
+  sha256: "414c5013dba3d546a96ba700fb0fc756ec61dc0d0a6de8819259cc6bb5915218",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "नया: सेटिंग्स में नियम और शर्तें बटन। नियम ऐप के अंदर पढ़ें, या हमारी वेबसाइट पर हिंदी, अंग्रेज़ी या उर्दू में सुनें।",
-    en: "New: a Terms of Conditions button in Settings. Read the rules inside the app, or listen to them in Hindi, English or Urdu on our website.",
-    ur: "نیا: سیٹنگز میں شرائط و ضوابط کا بٹن۔ اصول ایپ کے اندر پڑھیں، یا ہماری ویب سائٹ پر ہندی، انگریزی یا اردو میں سنیں۔"
+    hi: "नया: रूम के निमंत्रण अब एक आसान लिंक से भेजे जाते हैं जो ऐप को सीधे खोलता है, और दोस्तों को इनवाइट भेजें अब ऐप को सही तरीके से शेयर करता है।",
+    en: "New: room invites now share a simple link that opens the app, and Invite friends shares the app properly.",
+    ur: "نیا: روم کے دعوت نامے اب ایک آسان لینک سے بھیجے جاتے ہیں جو ایپ کو سیدھا کھولتا ہے، اور دوستوں کو بلائیں اب ایپ کو درست طریقے سے شیئر کرتا ہے۔"
   }
 };
 

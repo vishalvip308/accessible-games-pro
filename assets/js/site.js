@@ -521,6 +521,19 @@ function plainDownload(url) {
   window.location.assign(url);
 }
 
+/* Keep the panel's own words in the chosen language when the language is
+   switched after a download. */
+function refreshProgressText() {
+  if (!progress.panel) return;
+  const direct = qs("#dl-progress-direct", progress.panel);
+  if (direct) direct.textContent = t("dl.p.direct");
+  if (progress.panel.classList.contains("is-done")) {
+    if (progress.status) progress.status.textContent = t("dl.p.done");
+  } else if (progress.panel.classList.contains("is-error")) {
+    if (progress.status) progress.status.textContent = t("dl.p.fallback");
+  }
+}
+
 function canTrackDownload() {
   /* iPhone and iPad handle a saved blob badly, so they keep the plain link. */
   if (/iPad|iPhone|iPod/.test(navigator.userAgent || "")) return false;
@@ -621,12 +634,14 @@ function bindLanguage() {
       renderNotices();
       renderDownload();
       renderContact();
+      refreshProgressText();
     });
   }
   document.addEventListener("agp:langchange", () => {
     lastGreetingKey = "";
     lastMinute = -1;
     renderClock();
+    refreshProgressText();
   });
 }
 

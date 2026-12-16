@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a room — Accessible Games Pro</title>
+<meta name="description" content="You have been invited to a room in Accessible Games Pro, a free games and voice chat app for blind and low vision players. See the room code, install the app, and join.">
+<meta name="theme-color" content="#0b1740">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  /* Join page only. Everything else comes from main.css. */
+  .join-section { padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .join-card {
+    background: var(--surface);
+    border: 2px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    box-shadow: var(--shadow);
+    max-width: 46rem;
+  }
+  .join-lead { color: var(--text-soft); max-width: var(--measure); }
+  .code-label { margin-block: 0 .4rem; font-size: 1.0625rem; text-transform: uppercase; letter-spacing: .06em; }
+  .code-value {
+    display: block;
+    margin: 0 0 1rem;
+    padding: .85rem 1.1rem;
+    background: var(--white);
+    border: 3px solid var(--brand);
+    border-radius: 12px;
+    color: var(--brand-dark);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: clamp(1.75rem, 8vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: .16em;
+    line-height: 1.3;
+    word-break: break-all;
+    unicode-bidi: isolate;
+    max-width: none;
+  }
+  .join-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 0 1rem; }
+  .join-note { color: var(--text-soft); }
+  .join-card h2 { margin-block: 1.6rem .5rem; }
+  .join-card h2:first-of-type { margin-block-start: 0; }
+  .join-card p:last-child { margin-block-end: 0; }
+  .join-steps { padding-inline-start: 1.4rem; max-width: var(--measure); }
+  .join-steps li { margin-block-end: .6rem; }
+  /* Nastaliq needs more air above a heading than Latin script does. */
+  html[lang="ur"] .join-section { padding-block-start: clamp(2.25rem, 7vw, 3.5rem); }
+  html[lang="ur"] h1, html[lang="ur"] h2 { line-height: 1.75; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+<div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" id="brand-link">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0b1740"/><rect x="3.5" y="3.5" width="57" height="57" rx="13" fill="none" stroke="#dde5f2" stroke-opacity="0.45" stroke-width="1.5"/><circle cx="23" cy="23" r="5.5" fill="#ffffff"/><circle cx="41" cy="23" r="5.5" fill="#ffffff"/><circle cx="23" cy="41" r="5.5" fill="#ffffff"/><circle cx="41" cy="41" r="5.5" fill="#ffffff"/></svg>
+      <span class="brand-name">Accessible Games Pro</span>
+      <span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20" role="presentation" focusable="false"><rect width="30" height="20" fill="#ffffff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.7" fill="none" stroke="#000080" stroke-width="0.9"/><circle cx="15" cy="10" r="0.55" fill="#000080"/></svg></span>
+    </a>
+    <div class="lang-picker">
+      <label for="lang-select" id="lang-label" data-i18n="lang.label">Choose Website Language</label>
+      <select id="lang-select">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section join-section">
+    <div class="wrap">
+      <h1 id="page-title" data-i18n="h1.room">You have been invited to a room</h1>
+      <p class="join-lead" data-i18n="lead">Accessible Games Pro is a free games and voice chat app for blind and low vision players. The whole app works with TalkBack.</p>
+
+      <div class="join-card" id="bad-panel" hidden>
+        <h2 id="bad-h" data-i18n="bad.h">This invite link is incomplete</h2>
+        <p id="bad-p" data-i18n="bad.p">The room code is missing from this link. Ask the person who invited you to send a fresh invite.</p>
+        <p><a class="btn btn-primary" href="index.html" data-i18n="home.btn">Go to the website home</a></p>
+      </div>
+
+      <div class="join-card" id="invite-panel" hidden>
+        <h2 class="code-label" id="code-label" data-i18n="code.label">Room code</h2>
+        <p class="code-value" id="code-value" dir="ltr"><span aria-hidden="true" id="code-visual"></span><span class="sr-only" id="code-spoken"></span></p>
+        <div class="join-actions">
+          <button class="btn btn-secondary" id="copy-btn" type="button" data-i18n="code.copy">Copy room code</button>
+        </div>
+
+        <h2 id="install-h" data-i18n="install.h">Install the app</h2>
+        <p id="install-note" class="join-note" data-i18n="install.note">Free. The app installs from this page in a few seconds.</p>
+        <div class="join-actions">
+          <a class="btn btn-primary" id="install-btn" href="https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk" data-i18n="install.btn">Install Accessible Games Pro</a>
+        </div>
+        <ol class="join-steps">
+          <li data-i18n="after.1">Install the app with the button above.</li>
+          <li data-i18n="after.2">Then open this invite again, or open the app and choose Join with invite.</li>
+          <li data-i18n="after.3">Type the room code shown on this page.</li>
+        </ol>
+
+        <h2 id="open-h" data-i18n="open.h">Open the app again</h2>
+        <p id="open-note" class="join-note" data-i18n="open.note">Already installed? Use this button to try opening the app once more.</p>
+        <div class="join-actions">
+          <button class="btn btn-secondary" id="open-btn" type="button" data-i18n="open.btn">Open the app again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="index.html" data-i18n="home.btn">Go to the website home</a></li>
+        <li><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+        <li><a href="terms.html" data-i18n="footer.terms">Terms &amp; Conditions</a></li>
+      </ul>
+    </nav>
+    <p class="copyright" data-i18n="footer.copy">© 2026 Vishal Sharma India. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script type="module">
+/* Invite landing page for Accessible Games Pro.
+
+   Link format, generated by the app:
+     join.html?t=lobby&r=ROOMID
+     join.html?t=voice&r=ROOMID
+
+   On load the page tries the app through an Android intent URL. When the app
+   is not installed Chrome falls back to this same page, and this page is what
+   the person then uses: the room code, an install button and a retry button. */
+
+const LANGS = ["en", "hi", "ur"];
+const STORAGE_KEY = "agp-lang";
+const INTENT_KEY = "agp-join-attempt-ms";
+const INSTALL_URL = "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk";
+
+const STRINGS = {
+  en: {
+    "doc.title": "Join a room — Accessible Games Pro",
+    "skip": "Skip to main content",
+    "brand.home": "Accessible Games Pro home",
+    "lang.label": "Choose Website Language",
+    "h1.lobby": "You have been invited to a game room",
+    "h1.voice": "You have been invited to a voice chat room",
+    "h1.room": "You have been invited to a room",
+    "h1.bad": "Room invite",
+    "lead": "Accessible Games Pro is a free games and voice chat app for blind and low vision players. The whole app works with TalkBack.",
+    "code.label": "Room code",
+    "code.copy": "Copy room code",
+    "code.copied": "Room code copied.",
+    "code.copyfailed": "Copy did not work. Select the code and copy it yourself.",
+    "install.h": "Install the app",
+    "install.note": "Free. The app installs from this page in a few seconds.",
+    "install.btn": "Install Accessible Games Pro",
+    "after.1": "Install the app with the button above.",
+    "after.2": "Then open this invite again, or open the app and choose Join with invite.",
+    "after.3": "Type the room code shown on this page.",
+    "open.h": "Open the app again",
+    "open.note": "Already installed? Use this button to try opening the app once more.",
+    "open.btn": "Open the app again",
+    "bad.h": "This invite link is incomplete",
+    "bad.p": "The room code is missing from this link. Ask the person who invited you to send a fresh invite.",
+    "home.btn": "Go to the website home",
+    "footer.privacy": "Privacy Policy",
+    "footer.terms": "Terms & Conditions",
+    "footer.copy": "© 2026 Vishal Sharma India. All Rights Reserved."
+  },
+  hi: {
+    "doc.title": "रूम में जुड़ें — Accessible Games Pro",
+    "skip": "मुख्य सामग्री पर जाएँ",
+    "brand.home": "Accessible Games Pro का मुख्य पेज",
+    "lang.label": "वेबसाइट की भाषा चुनें",
+    "h1.lobby": "आपको एक गेम रूम में आमंत्रित किया गया है",
+    "h1.voice": "आपको एक वॉइस चैट रूम में आमंत्रित किया गया है",
+    "h1.room": "आपको एक रूम में आमंत्रित किया गया है",
+    "h1.bad": "रूम का न्योता",
+    "lead": "Accessible Games Pro दृष्टिबाधित और कम दृष्टि वाले खिलाड़ियों के लिए मुफ़्त गेम और वॉइस चैट ऐप है। पूरा ऐप TalkBack के साथ काम करता है।",
+    "code.label": "रूम कोड",
+    "code.copy": "रूम कोड कॉपी करें",
+    "code.copied": "रूम कोड कॉपी हो गया।",
+    "code.copyfailed": "कॉपी नहीं हो सका। कोड चुनकर खुद कॉपी करें।",
+    "install.h": "ऐप इंस्टॉल करें",
+    "install.note": "मुफ़्त। ऐप इसी पेज से कुछ सेकंड में इंस्टॉल हो जाता है।",
+    "install.btn": "Accessible Games Pro इंस्टॉल करें",
+    "after.1": "ऊपर दिए बटन से ऐप इंस्टॉल करें।",
+    "after.2": "फिर यह न्योता दोबारा खोलें, या ऐप खोलकर Join with invite चुनें।",
+    "after.3": "इस पेज पर दिख रहा रूम कोड डालें।",
+    "open.h": "ऐप फिर से खोलें",
+    "open.note": "ऐप पहले से इंस्टॉल है? इस बटन से एक बार फिर ऐप खोलने की कोशिश करें।",
+    "open.btn": "ऐप फिर से खोलें",
+    "bad.h": "यह न्योता लिंक अधूरा है",
+    "bad.p": "इस लिंक में रूम कोड नहीं है। जिसने आपको बुलाया है, उससे नया न्योता भेजने के लिए कहें।",
+    "home.btn": "वेबसाइट के मुख्य पेज पर जाएँ",
+    "footer.privacy": "गोपनीयता नीति",
+    "footer.terms": "नियम और शर्तें",
+    "footer.copy": "© 2026 विशाल शर्मा इंडिया। सर्वाधिकार सुरक्षित।"
+  },
+  ur: {
+    "doc.title": "کمرے میں شامل ہوں — Accessible Games Pro",
+    "skip": "مرکزی مواد پر جائیں",
+    "brand.home": "Accessible Games Pro کا مرکزی صفحہ",
+    "lang.label": "ویب سائٹ کی زبان چنیں",
+    "h1.lobby": "آپ کو ایک گیم روم میں مدعو کیا گیا ہے",
+    "h1.voice": "آپ کو ایک وائس چیٹ روم میں مدعو کیا گیا ہے",
+    "h1.room": "آپ کو ایک کمرے میں مدعو کیا گیا ہے",
+    "h1.bad": "کمرے کی دعوت",
+    "lead": "Accessible Games Pro نابینا اور کم بصارت والے کھلاڑیوں کے لیے مفت گیم اور وائس چیٹ ایپ ہے۔ پوری ایپ TalkBack کے ساتھ کام کرتی ہے۔",
+    "code.label": "روم کوڈ",
+    "code.copy": "روم کوڈ کاپی کریں",
+    "code.copied": "روم کوڈ کاپی ہو گیا۔",
+    "code.copyfailed": "کاپی نہیں ہو سکا۔ کوڈ منتخب کر کے خود کاپی کریں۔",
+    "install.h": "ایپ انسٹال کریں",
+    "install.note": "مفت۔ ایپ اسی صفحے سے چند سیکنڈ میں انسٹال ہو جاتی ہے۔",
+    "install.btn": "Accessible Games Pro انسٹال کریں",
+    "after.1": "اوپر دیے گئے بٹن سے ایپ انسٹال کریں۔",
+    "after.2": "پھر یہ دعوت دوبارہ کھولیں، یا ایپ کھول کر Join with invite چنیں۔",
+    "after.3": "اسی صفحے پر دکھایا گیا روم کوڈ درج کریں۔",
+    "open.h": "ایپ دوبارہ کھولیں",
+    "open.note": "ایپ پہلے سے انسٹال ہے؟ اس بٹن سے ایک بار پھر ایپ کھولنے کی کوشش کریں۔",
+    "open.btn": "ایپ دوبارہ کھولیں",
+    "bad.h": "یہ دعوت لنک نامکمل ہے",
+    "bad.p": "اس لنک میں روم کوڈ موجود نہیں۔ جس نے آپ کو بلایا ہے، اس سے نیا لنک بھیجنے کو کہیں۔",
+    "home.btn": "ویب سائٹ کے مرکزی صفحے پر جائیں",
+    "footer.privacy": "رازداری کی پالیسی",
+    "footer.terms": "شرائط و ضوابط",
+    "footer.copy": "© 2026 وشال شرما انڈیا۔ جملہ حقوق محفوظ ہیں۔"
+  }
+};
+
+let current = "en";
+let room = "";
+let kind = "lobby";
+
+function t(key) {
+  const table = STRINGS[current] || STRINGS.en;
+  const text = table[key] !== undefined ? table[key] : STRINGS.en[key];
+  return text === undefined ? key : text;
+}
+
+function savedLang() {
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (error) { saved = null; }
+  if (saved && LANGS.includes(saved)) return saved;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("hi")) return "hi";
+  if (nav.startsWith("ur")) return "ur";
+  return "en";
+}
+
+function announce(message) {
+  const live = document.getElementById("live-region");
+  if (!live) return;
+  live.textContent = "";
+  window.setTimeout(() => { live.textContent = message; }, 60);
+}
+
+function applyLang(lang) {
+  if (!LANGS.includes(lang)) lang = "en";
+  current = lang;
+  const html = document.documentElement;
+  html.setAttribute("lang", lang);
+  html.setAttribute("dir", lang === "ur" ? "rtl" : "ltr");
+  document.title = t("doc.title");
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.getAttribute("data-i18n"));
+  });
+
+  const brandLink = document.getElementById("brand-link");
+  if (brandLink) brandLink.setAttribute("aria-label", t("brand.home"));
+  const langLabel = document.getElementById("lang-label");
+  if (langLabel) langLabel.textContent = t("lang.label");
+
+  const title = document.getElementById("page-title");
+  if (title) {
+    title.textContent = room
+      ? t(kind === "voice" ? "h1.voice" : (kind === "lobby" ? "h1.lobby" : "h1.room"))
+      : t("h1.bad");
+  }
+
+  const select = document.getElementById("lang-select");
+  if (select && select.value !== lang) select.value = lang;
+
+  try { localStorage.setItem(STORAGE_KEY, lang); } catch (error) { /* private mode */ }
+}
+
+/* The code is shown as one block for the eye, and read out as separate
+   characters for a screen reader: "A B 1 2 C D". */
+function renderCode() {
+  const visual = document.getElementById("code-visual");
+  const spoken = document.getElementById("code-spoken");
+  if (visual) visual.textContent = room;
+  if (spoken) spoken.textContent = room.split("").join(" ");
+}
+
+function buildIntent() {
+  const fallback = encodeURIComponent(window.location.href);
+  const target = kind === "voice" ? "voice" : "lobby";
+  return "intent://join/" + target + "/" + encodeURIComponent(room) +
+    "#Intent;scheme=blindarena;package=com.blindarena.app;S.browser_fallback_url=" + fallback + ";end";
+}
+
+function openApp() {
+  try { sessionStorage.setItem(INTENT_KEY, String(Date.now())); } catch (error) { /* private mode */ }
+  window.location.href = buildIntent();
+}
+
+function justTried() {
+  let at = 0;
+  try { at = Number(sessionStorage.getItem(INTENT_KEY) || 0); } catch (error) { at = 0; }
+  return Boolean(at) && (Date.now() - at) < 20000;
+}
+
+function legacyCopy(text) {
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    return done;
+  } catch (error) {
+    return false;
+  }
+}
+
+async function copyCode() {
+  if (!room) return;
+  try {
+    await navigator.clipboard.writeText(room);
+    announce(t("code.copied"));
+    return;
+  } catch (error) {
+    /* fall through to the older way */
+  }
+  announce(legacyCopy(room) ? t("code.copied") : t("code.copyfailed"));
+}
+
+function readParams() {
+  const params = new URLSearchParams(window.location.search);
+  const rawType = (params.get("t") || "").trim().toLowerCase();
+  const rawRoom = (params.get("r") || "").trim();
+  kind = rawType === "voice" ? "voice" : (rawType === "lobby" ? "lobby" : "");
+  room = /^[A-Za-z0-9_-]{1,64}$/.test(rawRoom) ? rawRoom : "";
+}
+
+function start() {
+  readParams();
+  const badPanel = document.getElementById("bad-panel");
+  const invitePanel = document.getElementById("invite-panel");
+
+  if (!room) {
+    if (badPanel) badPanel.hidden = false;
+    if (invitePanel) invitePanel.hidden = true;
+    applyLang(savedLang());
+    return;
+  }
+
+  if (badPanel) badPanel.hidden = true;
+  if (invitePanel) invitePanel.hidden = false;
+  renderCode();
+  applyLang(savedLang());
+  const retry = document.getElementById("open-btn");
+  if (retry) retry.setAttribute("data-intent", buildIntent());
+
+  const install = document.getElementById("install-btn");
+  if (install) install.href = INSTALL_URL;
+
+  const copyBtn = document.getElementById("copy-btn");
+  if (copyBtn) copyBtn.addEventListener("click", copyCode);
+  const openBtn = document.getElementById("open-btn");
+  if (openBtn) openBtn.addEventListener("click", openApp);
+  const select = document.getElementById("lang-select");
+  if (select) select.addEventListener("change", () => applyLang(select.value));
+
+  /* Try the app once per visit. Chrome sends the person back to this same
+     page when the app is not installed, so the retry is not repeated. */
+  if (!justTried()) window.setTimeout(openApp, 50);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start);
+} else {
+  start();
+}
+</script>
+</body>
+</html>

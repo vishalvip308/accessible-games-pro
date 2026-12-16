@@ -352,7 +352,10 @@ function readParams() {
   const rawType = (params.get("t") || "").trim().toLowerCase();
   const rawRoom = (params.get("r") || "").trim();
   kind = rawType === "voice" ? "voice" : (rawType === "lobby" ? "lobby" : "");
-  room = /^[A-Za-z0-9_-]{1,64}$/.test(rawRoom) ? rawRoom : "";
+  /* Any code the app can produce is used as it is. Only an empty or absurdly
+     long value is treated as a broken link. */
+  const clean = rawRoom.replace(/[\u0000-\u001F\u007F]/g, "").trim();
+  room = (clean && clean.length <= 64) ? clean : "";
 }
 
 function start() {

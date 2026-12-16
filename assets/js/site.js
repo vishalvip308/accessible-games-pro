@@ -3,7 +3,7 @@
 
 import { applyLanguage, detectLang, getLang, t, LANG_NAMES } from "./i18n.js?v=5.7.71";
 import { announce, formatDate, formatNumber, localeFor, qs } from "./ui.js";
-import { isConfigured, siteDefaults, SITE_ROOT, firebaseConfig } from "./config.js?v=5.7.71";
+import { isConfigured, siteDefaults, SITE_ROOT, firebaseConfig } from "./config.js?v=5.7.71-99";
 
 const state = {
   settings: { ...siteDefaults },

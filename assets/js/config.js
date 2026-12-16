@@ -29,12 +29,12 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.71.apk",
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.71-99.apk",
   version: "5.7.71",
-  versionCode: 98,
+  versionCode: 99,
   releaseDate: "2026-12-16",
-  sizeBytes: 26161905,
-  sha256: "05cf9d12352d8c0dbea7e88a6ad45de87cb4c01400f43267ac53a412b88bc4f5",
+  sizeBytes: 26210797,
+  sha256: "d24f0da7c63d0e08344c9315823ea088b119d4fb3398c987c1fe82778e660506",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
     hi: "नया: पर्सनल चैट में अब वॉइस कॉल, वॉइस मैसेज और रिएक्शन उपलब्ध हैं। चैट से सीधे कॉल करें, वॉइस मैसेज भेजें, और किसी भी मैसेज पर लॉन्ग प्रेस करके रिएक्शन दें।",

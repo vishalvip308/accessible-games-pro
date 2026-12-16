@@ -527,7 +527,6 @@ function canTrackDownload() {
   return typeof fetch === "function"
     && typeof ReadableStream === "function"
     && typeof Blob === "function"
-    && typeof URL === "object"
     && typeof URL.createObjectURL === "function"
     && navigator.onLine !== false;
 }

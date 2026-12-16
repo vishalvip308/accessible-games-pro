@@ -29,17 +29,17 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.64.apk",
-  version: "5.7.64",
-  versionCode: 89,
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.66.apk",
+  version: "5.7.66",
+  versionCode: 91,
   releaseDate: "2026-12-16",
   sizeBytes: 26190834,
-  sha256: "414c5013dba3d546a96ba700fb0fc756ec61dc0d0a6de8819259cc6bb5915218",
+  sha256: "0a12393a9fbe9bfdc3bab1a4eca4e7736a5f834309f86322806dc3716799809f",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "नया: रूम के निमंत्रण अब एक आसान लिंक से भेजे जाते हैं जो ऐप को सीधे खोलता है, और दोस्तों को इनवाइट भेजें अब ऐप को सही तरीके से शेयर करता है।",
-    en: "New: room invites now share a simple link that opens the app, and Invite friends shares the app properly.",
-    ur: "نیا: روم کے دعوت نامے اب ایک آسان لینک سے بھیجے جاتے ہیں جو ایپ کو سیدھا کھولتا ہے، اور دوستوں کو بلائیں اب ایپ کو درست طریقے سے شیئر کرتا ہے۔"
+    hi: "नया: वॉइस रूम में अब 32 स्पीकर तक हो सकते हैं। इन्हें समय-समय पर बढ़ाया जाएगा।",
+    en: "New: voice rooms now allow up to 32 speakers. This will be increased from time to time.",
+    ur: "نیا: وائس روم میں اب 32 اسپیکر تک ہو سکتے ہیں۔ انہیں وقتاً فوقتاً بڑھایا جائے گا۔"
   }
 };
 

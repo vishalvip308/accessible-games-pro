@@ -29,17 +29,17 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk",
-  version: "5.7.62",
-  versionCode: 87,
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.63.apk",
+  version: "5.7.63",
+  versionCode: 88,
   releaseDate: "2026-12-16",
-  sizeBytes: 26203321,
-  sha256: "fba6140587b43b4c261311fc1feeb865e4c22039b9105674737058032691c993",
+  sizeBytes: 26190834,
+  sha256: "410dd21f01a43dbc98f009504c6db8be75fadd86a05217f516376fd0450a5169",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "नया साउंड का अनुभव अब इस्तेमाल कर सकते हैं!\nएक्सेसिबिलिटी और बेहतर बनाई गई है।\nसभी बग्स और समस्याओं में सुधार किया गया है।",
-    en: "Enjoy the new sound experience now!\nAccessibility has been improved.\nImprovements have been made across all bugs and issues.",
-    ur: "اب نئے ساؤنڈ کے تجربے سے لطف اٹھائیں!\nایکسیسبلٹی کو مزید بہتر بنایا گیا ہے۔\nتمام بگز اور مسائل میں بہتری کی گئی ہے۔"
+    hi: "नया: सेटिंग्स में नियम और शर्तें बटन। नियम ऐप के अंदर पढ़ें, या हमारी वेबसाइट पर हिंदी, अंग्रेज़ी या उर्दू में सुनें।",
+    en: "New: a Terms of Conditions button in Settings. Read the rules inside the app, or listen to them in Hindi, English or Urdu on our website.",
+    ur: "نیا: سیٹنگز میں شرائط و ضوابط کا بٹن۔ اصول ایپ کے اندر پڑھیں، یا ہماری ویب سائٹ پر ہندی، انگریزی یا اردو میں سنیں۔"
   }
 };
 

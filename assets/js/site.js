@@ -119,7 +119,15 @@ function windDirection(degrees) {
   return names[Math.round((((Number(degrees) || 0) % 360) + 360) % 360 / 22.5) % 16];
 }
 function weatherCondition(code) {
-  return String(code || "weather forecast").replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+  return String(code || "weather forecast")
+    .replace(/_/g, " ")
+    .replace(/partlycloudy/gi, "partly cloudy")
+    .replace(/clearsky/gi, "clear sky")
+    .replace(/lightrain/gi, "light rain")
+    .replace(/heavyrain/gi, "heavy rain")
+    .replace(/lightsnow/gi, "light snow")
+    .replace(/heavysnow/gi, "heavy snow")
+    .replace(/\b\w/g, (m) => m.toUpperCase());
 }
 function readWeatherCache() {
   try { const item=JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY)||"null"); return item && Date.now()-item.at<WEATHER_TTL ? item.value : null; } catch(e) { return null; }

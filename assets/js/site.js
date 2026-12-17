@@ -651,12 +651,12 @@ function bindAdmin() {
   const open = qs("#admin-open");
   if (open) {
     open.addEventListener("click", async () => {
-      const module = await import("./admin.js");
+      const module = await import("./admin.js?v=5.7.71-99-admin1");
       module.openAdminDialog();
     });
   }
   if (!isConfigured()) return;
-  import("./admin.js").then((module) => {
+  import("./admin.js?v=5.7.71-99-admin1").then((module) => {
     module.startAdminVisibility();
     if (document.body.dataset.adminRecovery === "true") module.openAdminDialog();
   }).catch(() => {});

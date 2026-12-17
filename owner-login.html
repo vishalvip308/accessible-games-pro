@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin sign-in — Accessible Games Pro</title>
+<meta name="theme-color" content="#0b1740">
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="module" src="assets/js/site.js?v=5.7.71-99-admin1"></script>
+</head>
+<body data-admin-recovery="true">
+<a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+<div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" data-i18n-label="brand.home"><img class="brand-mark" src="assets/logo.svg" alt=""><span class="brand-name">Accessible Games Pro</span></a>
+  </div>
+</header>
+<main id="main" class="section" tabindex="-1">
+  <div class="wrap">
+    <h1>Admin sign-in</h1>
+    <p>Sign in with the Accessible Games Pro owner account to open the admin dashboard.</p>
+    <button class="btn btn-primary" id="admin-open" type="button" data-i18n="footer.admin">Admin login</button>
+  </div>
+</main>
+<dialog id="admin-dialog" aria-labelledby="admin-dialog-title" aria-describedby="admin-dialog-desc">
+  <h2 id="admin-dialog-title" data-i18n="admin.title">Admin dashboard</h2>
+  <p id="admin-dialog-desc" data-i18n="admin.desc">Sign in with the email and password of the admin account.</p>
+  <form id="admin-form" novalidate>
+    <div class="field"><label for="admin-email" data-i18n="admin.email">Email</label><input type="email" id="admin-email" name="email" autocomplete="username" required></div>
+    <div class="field"><label for="admin-password" data-i18n="admin.password">Password</label><input type="password" id="admin-password" name="password" autocomplete="current-password" required></div>
+    <p class="status" id="admin-login-status" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button class="btn btn-primary" id="admin-submit" type="submit" data-i18n="admin.signin">Sign in</button><button class="btn btn-secondary" id="admin-cancel" type="button" data-i18n="admin.close">Close</button></div>
+  </form>
+</dialog>
+</body>
+</html>

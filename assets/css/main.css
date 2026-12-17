@@ -522,3 +522,29 @@ dialog h2 { margin-block-start: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* Small browser-local accessibility controls and welcome cards. */
+.access-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: .5rem; }
+.access-tools .btn { padding: .3rem .65rem; font-size: .95rem; }
+html.text-large { font-size: 112.5%; }
+html.high-contrast { --bg:#000; --surface:#111; --surface-strong:#222; --text:#fff; --text-soft:#fff; --brand:#ffeb3b; --brand-dark:#000; --link:#ffff00; --visited:#ff9cff; --border:#fff; --border-soft:#ddd; --white:#000; --focus:#ffeb3b; }
+html.high-contrast .site-header, html.high-contrast .site-footer, html.high-contrast .welcome { background:#000; color:#fff; border-color:#fff; }
+html.high-contrast h1, html.high-contrast h2, html.high-contrast h3, html.high-contrast h4 { color:#ffeb3b; }
+.welcome-inner { align-items: stretch; }
+@media (min-width:60rem) { .welcome-inner { grid-template-columns:minmax(0,1fr) minmax(16rem,21rem) minmax(18rem,23rem); } }
+.welcome-side { display:grid; align-content:start; gap:.75rem; }
+.daily-card, .weather-card { border:2px solid currentColor; border-radius:var(--radius); padding:.75rem 1rem; }
+.daily-card { margin-block-start:.7rem; background:rgba(255,255,255,.09); }
+.daily-card h3, .weather-card h3 { color:inherit; font-size:1.05rem; margin:0 0 .25rem; }
+.daily-card p, .weather-card p { margin:.2rem 0; max-width:none; }
+.weather-card { background:var(--white); color:var(--text); }
+.weather-card a { color:var(--link); }
+.weather-attribution, .weather-privacy { font-size:.82rem; line-height:1.45; }
+.weather-location { font-weight:700; }
+.site-maintenance-view { min-height:100vh; display:grid; place-items:center; padding:1.5rem; background:var(--brand-dark); color:#fff; text-align:center; }
+.site-maintenance-card { max-width:42rem; border:2px solid #fff; border-radius:1rem; padding:clamp(1.25rem,5vw,3rem); }
+.site-maintenance-card h1 { color:#fff; }
+.site-maintenance-card p { max-width:none; margin:.5rem 0; }
+body.site-maintenance > :not(#site-maintenance-view) { display:none !important; }
+@media (max-width:59.99rem) { .welcome-inner { grid-template-columns:1fr; } }

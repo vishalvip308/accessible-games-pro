@@ -824,6 +824,8 @@ function bindLanguage() {
     });
   }
   document.addEventListener("agp:langchange", () => {
+    renderDailyThought();
+    loadWeather();
     lastGreetingKey = "";
     lastMinute = -1;
     renderClock();

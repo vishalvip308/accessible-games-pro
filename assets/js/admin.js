@@ -2,9 +2,9 @@
    App Settings  -> the real nodes the Android app reads (Firestore)
    Website Settings -> this website's own data (Realtime Database, website/)  */
 
-import { t, getLang, applyLanguage } from "./i18n.js";
+import { t, getLang, applyLanguage } from "./i18n.js?v=5.7.71-site1";
 import { announce, setStatus, qs, formatNumber } from "./ui.js";
-import { isConfigured, SITE_ROOT, siteDefaults, ADMIN_UID, ADMIN_EMAILS } from "./config.js";
+import { isConfigured, SITE_ROOT, siteDefaults, ADMIN_UID, ADMIN_EMAILS } from "./config.js?v=5.7.71-99-site1";
 
 let fb = null;
 let user = null;
@@ -637,6 +637,8 @@ async function loadSiteSettings() {
     setValue("site-notes-en", notes.en || "");
     setValue("site-notes-ur", notes.ur || "");
     setValue("site-contact", data.contactEmail || siteDefaults.contactEmail);
+    const siteMaintenance = qs("#site-maintenance");
+    if (siteMaintenance) siteMaintenance.checked = Boolean(data.siteMaintenance);
     setStatus(status, "");
   } catch (error) {
     setStatus(status, errorText(error), true);
@@ -654,6 +656,7 @@ async function saveSiteSettings() {
       ur: value("site-notes-ur")
     },
     contactEmail: value("site-contact"),
+    siteMaintenance: Boolean(qs("#site-maintenance")?.checked),
     updatedAt: Date.now()
   };
   try {
@@ -872,7 +875,9 @@ async function watchAuth() {
   f.onAuthStateChanged(f.auth, (nextUser) => {
     user = nextUser;
     const opener = qs("#admin-open");
-    if (opener) opener.hidden = !isAdminAccount(nextUser);
+    const isOwner = isAdminAccount(nextUser);
+    if (opener) opener.hidden = !isOwner;
+    document.dispatchEvent(new CustomEvent("agp:adminstatus", { detail: { isOwner } }));
     const recoveryPage = document.body.dataset.adminRecovery === "true";
     let flagged = false;
     try { flagged = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (error) { flagged = false; }

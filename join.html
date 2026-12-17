@@ -68,9 +68,20 @@
         <option value="hi">हिन्दी</option>
         <option value="ur">اردو</option>
       </select>
+      <div class="access-tools" role="group" aria-label="Accessibility controls">
+        <button class="btn btn-secondary" id="text-size-toggle" type="button" aria-pressed="false" data-i18n="access.textSize">A+ larger text</button>
+        <button class="btn btn-secondary" id="contrast-toggle" type="button" aria-pressed="false" data-i18n="access.contrast">High contrast</button>
+      </div>
     </div>
   </div>
 </header>
+<main id="site-maintenance-view" class="site-maintenance-view" hidden>
+  <div class="site-maintenance-card">
+    <h1>We’ll be back soon</h1>
+    <p lang="en">We’re doing a little work on the website. Please come back soon.</p>
+    <p lang="hi" dir="auto">वेबसाइट पर थोड़ा काम चल रहा है। कृपया कुछ देर बाद फिर आएँ।</p>
+  </div>
+</main>
 
 <main id="main">
   <section class="section join-section">
@@ -94,7 +105,7 @@
         <h2 id="install-h" data-i18n="install.h">Install the app</h2>
         <p id="install-note" class="join-note" data-i18n="install.note">Free. The app installs from this page in a few seconds.</p>
         <div class="join-actions">
-          <a class="btn btn-primary" id="install-btn" href="https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk" data-i18n="install.btn">Install Accessible Games Pro</a>
+          <a class="btn btn-primary" id="install-btn" href="https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.71-99.apk" data-i18n="install.btn">Install Accessible Games Pro</a>
         </div>
         <ol class="join-steps">
           <li data-i18n="after.1">Install the app with the button above.</li>
@@ -139,7 +150,7 @@
 const LANGS = ["en", "hi", "ur"];
 const STORAGE_KEY = "agp-lang";
 const INTENT_KEY = "agp-join-attempt-ms";
-const INSTALL_URL = "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-latest.apk";
+const INSTALL_URL = "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.71-99.apk";
 
 const STRINGS = {
   en: {
@@ -147,6 +158,8 @@ const STRINGS = {
     "skip": "Skip to main content",
     "brand.home": "Accessible Games Pro home",
     "lang.label": "Choose Website Language",
+    "access.textSize": "A+ larger text",
+    "access.contrast": "High contrast",
     "h1.lobby": "You have been invited to a game room",
     "h1.voice": "You have been invited to a voice chat room",
     "h1.room": "You have been invited to a room",
@@ -177,6 +190,8 @@ const STRINGS = {
     "skip": "मुख्य सामग्री पर जाएँ",
     "brand.home": "Accessible Games Pro का मुख्य पेज",
     "lang.label": "वेबसाइट की भाषा चुनें",
+    "access.textSize": "A+ बड़ा टेक्स्ट",
+    "access.contrast": "ज़्यादा कंट्रास्ट",
     "h1.lobby": "आपको एक गेम रूम में आमंत्रित किया गया है",
     "h1.voice": "आपको एक वॉइस चैट रूम में आमंत्रित किया गया है",
     "h1.room": "आपको एक रूम में आमंत्रित किया गया है",
@@ -207,6 +222,8 @@ const STRINGS = {
     "skip": "مرکزی مواد پر جائیں",
     "brand.home": "Accessible Games Pro کا مرکزی صفحہ",
     "lang.label": "ویب سائٹ کی زبان چنیں",
+    "access.textSize": "A+ بڑا متن",
+    "access.contrast": "زیادہ کنٹراسٹ",
     "h1.lobby": "آپ کو ایک گیم روم میں مدعو کیا گیا ہے",
     "h1.voice": "آپ کو ایک وائس چیٹ روم میں مدعو کیا گیا ہے",
     "h1.room": "آپ کو ایک کمرے میں مدعو کیا گیا ہے",
@@ -252,6 +269,45 @@ function savedLang() {
   if (nav.startsWith("hi")) return "hi";
   if (nav.startsWith("ur")) return "ur";
   return "en";
+}
+
+function setupAccessTools() {
+  const size=document.getElementById("text-size-toggle"), contrast=document.getElementById("contrast-toggle");
+  let large=false, high=false;
+  try { large=localStorage.getItem("agp-text-large")==="1"; high=localStorage.getItem("agp-high-contrast")==="1"; } catch(error) { /* private browsing */ }
+  document.documentElement.classList.toggle("text-large",large);
+  document.documentElement.classList.toggle("high-contrast",high);
+  if(size) { size.setAttribute("aria-pressed",String(large)); size.addEventListener("click",()=>{large=!large;document.documentElement.classList.toggle("text-large",large);size.setAttribute("aria-pressed",String(large));try{localStorage.setItem("agp-text-large",large?"1":"0");}catch(error){}}); }
+  if(contrast) { contrast.setAttribute("aria-pressed",String(high)); contrast.addEventListener("click",()=>{high=!high;document.documentElement.classList.toggle("high-contrast",high);contrast.setAttribute("aria-pressed",String(high));try{localStorage.setItem("agp-high-contrast",high?"1":"0");}catch(error){}}); }
+}
+
+async function ownerIsSignedIn() {
+  const fb=await import("./assets/js/firebase.js");
+  const cfg=await import("./assets/js/config.js?v=5.7.71-99-site1");
+  return new Promise((resolve)=>{
+    let settled=false, unsub=null;
+    const finish=(user)=>{if(settled)return;settled=true;clearTimeout(timer);if(unsub)unsub();resolve(user||null);};
+    const timer=setTimeout(()=>finish(null),2500);
+    unsub=fb.onAuthStateChanged(fb.auth,finish);
+    if(settled && unsub) unsub();
+  }).then((user)=>Boolean(user && (user.uid===cfg.ADMIN_UID || cfg.ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(String(user.email||"").toLowerCase()))));
+}
+
+async function applyJoinMaintenance() {
+  try {
+    const cfg=await import("./assets/js/config.js?v=5.7.71-99-site1");
+    const root=String(cfg.firebaseConfig.databaseURL||"").replace(/\/+$/,"")+"/"+cfg.SITE_ROOT;
+    const response=await fetch(root+"/config.json",{cache:"no-store",credentials:"omit"});
+    if(!response.ok) return false;
+    const settings=await response.json();
+    if(!settings || !settings.siteMaintenance) return false;
+    let owner=false;
+    try { owner=await ownerIsSignedIn(); } catch(error) { owner=false; }
+    if(owner) return false;
+    document.body.classList.add("site-maintenance");
+    const view=document.getElementById("site-maintenance-view"); if(view) view.hidden=false;
+    return true;
+  } catch(error) { return false; }
 }
 
 function announce(message) {
@@ -358,8 +414,10 @@ function readParams() {
   room = (clean && clean.length <= 64) ? clean : "";
 }
 
-function start() {
+async function start() {
+  setupAccessTools();
   readParams();
+  if (await applyJoinMaintenance()) return;
   const badPanel = document.getElementById("bad-panel");
   const invitePanel = document.getElementById("invite-panel");
 

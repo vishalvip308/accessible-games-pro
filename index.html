@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b1740">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/main.css">
-<script type="module" src="assets/js/site.js?v=5.7.71-99-admin2"></script>
+<script type="module" src="assets/js/site.js?v=5.7.71-99-site1"></script>
   <meta name='google-site-verification' content='mAa7m-5RXKV9nVHGS75a1I52R_Y5R-gyuHD3Wj42HfI' />
 </head>
 <body>
@@ -30,6 +30,10 @@
         <option value="hi">हिन्दी</option>
         <option value="ur">اردو</option>
       </select>
+      <div class="access-tools" role="group" aria-label="Accessibility controls">
+        <button class="btn btn-secondary" id="text-size-toggle" type="button" aria-pressed="false" data-i18n="access.textSize">A+ larger text</button>
+        <button class="btn btn-secondary" id="contrast-toggle" type="button" aria-pressed="false" data-i18n="access.contrast">High contrast</button>
+      </div>
     </div>
   </div>
   <nav class="site-nav" aria-label="Main menu" data-i18n-label="nav.label">
@@ -56,10 +60,24 @@
           <span class="sep" aria-hidden="true">|</span>
           <span id="clock-time"><span id="clock-hm">11:38</span><span id="clock-seconds" aria-hidden="true">:00</span> <span id="clock-period">am</span></span>
         </p>
+        <section class="daily-card" aria-labelledby="daily-title">
+          <h3 id="daily-title" data-i18n="daily.title">A thought for today</h3>
+          <p id="daily-thought" lang="en">A warm cup and a quiet start can make room for a good idea.</p>
+        </section>
       </div>
-      <div class="visitor-card" role="status" aria-live="polite" aria-atomic="true">
+      <div class="welcome-side">
+        <div class="visitor-card" role="status" aria-live="polite" aria-atomic="true">
         <span class="visitor-label" id="visitor-label" data-i18n="visitors.label">Total website visitors so far</span>
         <strong class="visitor-value" id="visitor-value">—</strong>
+        </div>
+        <section class="weather-card" aria-labelledby="weather-title">
+          <h3 id="weather-title" data-i18n="weather.title">Local weather</h3>
+          <p id="weather-summary" role="status" aria-live="polite" data-i18n="weather.loading">Checking local forecast…</p>
+          <p id="weather-wind"></p>
+          <p class="weather-location" id="weather-location"></p>
+          <p class="weather-attribution"><span data-i18n="weather.source">Forecast:</span> <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" target="_blank" rel="noopener noreferrer">MET Norway</a>; <span data-i18n="weather.locationSource">approximate location:</span> <a href="https://ipwho.is/" target="_blank" rel="noopener noreferrer">ipwho.is</a>.</p>
+          <p class="weather-privacy" data-i18n="weather.privacy">Weather providers receive your IP address and approximate coordinates.</p>
+        </section>
       </div>
     </div>
   </section>
@@ -207,7 +225,7 @@
           <span data-i18n="rel.size">File size</span> <strong id="release-size">26.2 MB</strong>
         </p>
         <ul class="release-list" id="release-list">
-          <li data-i18n="rel.r1">नया: पर्सनल चैट में अब वॉइस कॉल, वॉइस मैसेज और रिएक्शन उपलब्ध हैं। चैट से सीधे कॉल करें, वॉइस मैसेज भेजें, और किसी भी मैसेज पर लॉन्ग प्रेस करके रिएक्शन दें।</li>
+          <li data-i18n="rel.r1">New: personal chat now has voice calls, voice messages and reactions. Call a friend straight from the chat, send a voice message, and long-press any message to react.</li>
         </ul>
         <p id="notes-text" hidden data-i18n="dl.notes.empty">Release notes are not published yet.</p>
       </div>
@@ -365,6 +383,11 @@
           </div>
           <button class="btn btn-primary" id="site-save-2" type="button" data-i18n="admin.contact.save">Save contact email</button>
         </div>
+        <fieldset class="site-maintenance-settings">
+          <legend data-i18n="site.maintenance.title">Website maintenance</legend>
+          <label class="check-row"><input type="checkbox" id="site-maintenance"><span data-i18n="site.maintenance.toggle">Show the maintenance page to visitors</span></label>
+          <p data-i18n="site.maintenance.help">The setting is stored with website settings. The owner can still view the normal site while signed in.</p>
+        </fieldset>
         <p class="status" id="site-status" role="status" aria-live="polite"></p>
       </div>
 

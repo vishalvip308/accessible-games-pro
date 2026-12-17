@@ -531,6 +531,7 @@ html.text-large { font-size: 112.5%; }
 html.high-contrast { --bg:#000; --surface:#111; --surface-strong:#222; --text:#fff; --text-soft:#fff; --brand:#ffeb3b; --brand-dark:#000; --link:#ffff00; --visited:#ff9cff; --border:#fff; --border-soft:#ddd; --white:#000; --focus:#ffeb3b; }
 html.high-contrast .site-header, html.high-contrast .site-footer, html.high-contrast .welcome { background:#000; color:#fff; border-color:#fff; }
 html.high-contrast h1, html.high-contrast h2, html.high-contrast h3, html.high-contrast h4 { color:#ffeb3b; }
+html.high-contrast .hero .badge { color:#ffeb3b; background:#000; border:2px solid #ffeb3b; }
 html.high-contrast .btn, html.high-contrast .btn:visited { background:#000; color:#ffeb3b; border-color:#ffeb3b; }
 html.high-contrast .btn:hover { background:#222; color:#fff; }
 .welcome-inner { align-items: stretch; }

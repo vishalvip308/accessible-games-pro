@@ -655,11 +655,11 @@ function bindAdmin() {
       module.openAdminDialog();
     });
   }
-  let flagged = false;
-  try { flagged = sessionStorage.getItem("agp-admin") === "1"; } catch (error) { flagged = false; }
-  if (flagged && isConfigured()) {
-    import("./admin.js").then((module) => module.restoreAdmin()).catch(() => {});
-  }
+  if (!isConfigured()) return;
+  import("./admin.js").then((module) => {
+    module.startAdminVisibility();
+    if (document.body.dataset.adminRecovery === "true") module.openAdminDialog();
+  }).catch(() => {});
 }
 
 document.addEventListener("agp:sitesettings", (event) => {

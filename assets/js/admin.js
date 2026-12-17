@@ -52,10 +52,11 @@ const SESSION_KEY = "agp-admin";
 
 export function openAdminDialog() {
   bind();
-  if (user) {
+  if (user && isAdminAccount(user)) {
     routeUser(user);
     return;
   }
+  if (user) routeUser(user);
   const dialog = qs("#admin-dialog");
   const status = qs("#admin-login-status");
   if (!dialog) return;
@@ -117,33 +118,19 @@ function isAdminAccount(nextUser) {
 function routeUser(nextUser) {
   const dashboard = qs("#admin-dashboard");
   const denied = qs("#admin-denied");
-  if (isAdminAccount(nextUser)) {
-    if (denied) denied.hidden = true;
+  const allowed = isAdminAccount(nextUser);
+  const opener = qs("#admin-open");
+  if (opener) opener.hidden = !allowed;
+  if (denied) denied.hidden = true;
+  if (allowed) {
     try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (error) { /* private mode */ }
     showDashboard();
     return;
   }
   if (dashboard) dashboard.hidden = true;
-  if (nextUser) {
-    try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* private mode */ }
-    const line = t("admin.denied.announce", { email: nextUser.email || "" });
-    if (denied) {
-      denied.hidden = false;
-      const heading = qs("#admin-denied-title");
-      if (heading) heading.focus();
-      setStatus(qs("#admin-denied-status"), line);
-    }
-    announce(line);
-    return;
-  }
-  if (denied) {
-    const hadFocus = denied.contains(document.activeElement);
-    denied.hidden = true;
-    if (hadFocus) {
-      const opener = qs("#admin-open");
-      if (opener) opener.focus();
-    }
-  }
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* private mode */ }
+  const brand = document.querySelector(".brand");
+  if (brand && document.activeElement && dashboard && dashboard.contains(document.activeElement)) brand.focus();
 }
 
 async function handleLogout() {
@@ -162,7 +149,9 @@ async function handleLogout() {
   const denied = qs("#admin-denied");
   if (denied) denied.hidden = true;
   const opener = qs("#admin-open");
-  if (opener) opener.focus();
+  const brand = document.querySelector(".brand");
+  if (opener && !opener.hidden) opener.focus();
+  else if (brand) brand.focus();
   announce(t("admin.logout"));
 }
 
@@ -882,16 +871,31 @@ async function watchAuth() {
   const f = await ensureFirebase();
   f.onAuthStateChanged(f.auth, (nextUser) => {
     user = nextUser;
-    routeUser(nextUser);
+    const opener = qs("#admin-open");
+    if (opener) opener.hidden = !isAdminAccount(nextUser);
+    const recoveryPage = document.body.dataset.adminRecovery === "true";
+    let flagged = false;
+    try { flagged = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (error) { flagged = false; }
+    if (recoveryPage || flagged) routeUser(nextUser);
+    else {
+      const dashboard = qs("#admin-dashboard");
+      const denied = qs("#admin-denied");
+      if (dashboard) dashboard.hidden = true;
+      if (denied) denied.hidden = true;
+      if (!isAdminAccount(nextUser)) {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* private mode */ }
+      }
+    }
   });
 }
 
-/* Called on a page load when an admin session is still open. */
-export async function restoreAdmin() {
+/* Check Firebase identity on every public page; only the owner gets the
+   header control. The direct recovery page keeps the same password form. */
+export async function startAdminVisibility() {
   bind();
-  try {
-    await watchAuth();
-  } catch (error) {
-    /* Firebase not configured yet: nothing to restore */
-  }
+  try { await watchAuth(); } catch (error) { /* Firebase not configured */ }
+}
+
+export async function restoreAdmin() {
+  return startAdminVisibility();
 }

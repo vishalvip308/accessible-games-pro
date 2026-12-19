@@ -29,17 +29,17 @@ export function isConfigured() {
 
 /* Defaults used when the database has not been written yet. */
 export const siteDefaults = {
-  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.71-99.apk",
-  version: "5.7.71",
-  versionCode: 99,
-  releaseDate: "2026-12-16",
-  sizeBytes: 26210797,
-  sha256: "d24f0da7c63d0e08344c9315823ea088b119d4fb3398c987c1fe82778e660506",
+  apkUrl: "https://vishalvip308.github.io/accessible-games-pro/download/AccessibleGamesPro-5.7.77.apk",
+  version: "5.7.77",
+  versionCode: 105,
+  releaseDate: "2026-12-18",
+  sizeBytes: 26206216,
+  sha256: "2b84cbb9d872d9a5fc2996a3b475ea05ad64b922aceb285a219b14d603cafc25",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "नया: पर्सनल चैट में अब वॉइस कॉल, वॉइस मैसेज और रिएक्शन उपलब्ध हैं। चैट से सीधे कॉल करें, वॉइस मैसेज भेजें, और किसी भी मैसेज पर लॉन्ग प्रेस करके रिएक्शन दें।",
-    en: "New: personal chat now has voice calls, voice messages and reactions. Call a friend straight from the chat, send a voice message, and long-press any message to react.",
-    ur: "نیا: پرسنل چیٹ میں اب وائس کال، وائس میسج اور ری ایکشن دستیاب ہیں۔ چیٹ سے سیدھا کال کریں، وائس میسج بھیجیں، اور کسی بھی میسج پر لانگ پریس کر کے ری ایکشن دیں۔"
+    hi: "स्क्रीन रीडर और कर्सर अनुभव बेहतर किया गया है",
+    en: "Screen reader and cursor experience improved",
+    ur: ""
   }
 };
 

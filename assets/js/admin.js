@@ -2,9 +2,9 @@
    App Settings  -> the real nodes the Android app reads (Firestore)
    Website Settings -> this website's own data (Realtime Database, website/)  */
 
-import { t, getLang, applyLanguage } from "./i18n.js?v=5.7.71-site1";
+import { t, getLang, applyLanguage } from "./i18n.js?v=5.7.77-105-site1";
 import { announce, setStatus, qs, formatNumber } from "./ui.js";
-import { isConfigured, SITE_ROOT, siteDefaults, ADMIN_UID, ADMIN_EMAILS } from "./config.js?v=5.7.71-99-site1";
+import { isConfigured, SITE_ROOT, siteDefaults, ADMIN_UID, ADMIN_EMAILS } from "./config.js?v=5.7.77-105-site1";
 
 let fb = null;
 let user = null;

@@ -1,9 +1,9 @@
 /* Public website behaviour: welcome bar, clock, visitor counter, notices,
    download link, contact link and the language selector. */
 
-import { applyLanguage, detectLang, getLang, t, LANG_NAMES } from "./i18n.js?v=5.7.71-site1";
+import { applyLanguage, detectLang, getLang, t, LANG_NAMES } from "./i18n.js?v=5.7.77-105-site1";
 import { announce, formatDate, formatNumber, localeFor, qs } from "./ui.js";
-import { isConfigured, siteDefaults, SITE_ROOT, firebaseConfig } from "./config.js?v=5.7.71-99-site1";
+import { isConfigured, siteDefaults, SITE_ROOT, firebaseConfig } from "./config.js?v=5.7.77-105-site1";
 
 const state = {
   settings: { ...siteDefaults },
@@ -847,12 +847,12 @@ function bindAdmin() {
   const open = qs("#admin-open");
   if (open) {
     open.addEventListener("click", async () => {
-      const module = await import("./admin.js?v=5.7.71-99-site1");
+      const module = await import("./admin.js?v=5.7.77-105-site1");
       module.openAdminDialog();
     });
   }
   if (!isConfigured()) return;
-  import("./admin.js?v=5.7.71-99-site1").then((module) => {
+  import("./admin.js?v=5.7.77-105-site1").then((module) => {
     module.startAdminVisibility();
     if (document.body.dataset.adminRecovery === "true") module.openAdminDialog();
   }).catch(() => {});

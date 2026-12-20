@@ -363,6 +363,7 @@ select {
 }
 .release h3 { margin: 0 0 .45rem; }
 .release-meta { margin: 0 0 .9rem; color: var(--text-soft); font-size: .95rem; }
+.release-download-count { margin: -.5rem 0 1rem; color: var(--text-soft); font-size: .95rem; }
 .release-meta strong { color: var(--text); }
 .release-meta .dot { margin-inline: .35rem; }
 .release-list { margin: 0; padding-inline-start: 1.3rem; }

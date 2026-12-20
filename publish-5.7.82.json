@@ -1,0 +1,47 @@
+{
+ "rtdb": "https://accessible-games-pro-default-rtdb.firebaseio.com/website/config.json",
+ "cfg": {
+  "version": "5.7.82",
+  "versionCode": 111,
+  "releaseDate": "2026-12-20",
+  "sizeBytes": 25727330,
+  "sha256": "803ebebcbde30892914ce5b959209622cfc7814b675a0b30fd1a0dcd084eba2f",
+  "apkUrl": "https://github.com/vishalvip308/accessible-games-pro/releases/download/v5.7.82/AGP-5.7.82.apk",
+  "notes": {
+   "hi": "अब आवाज़ को नया रंग मिलेगा। स्टेज पर बोलने वाले की आवाज़ पर सिंगिंग, स्टूडियो, इको और रेडियो इफ़ेक्ट लग सकता है। नाम पर टैप कीजिए, होस्ट चुन लीजिए, और ऐप हर बदलाव बोलकर बताएगा। चैट में आए लिंक पर अब \"लिंक खोलें\" बटन मिलता है, एक टैप में ब्राउज़र में खुल जाता है।",
+   "en": "A new colour for your voice. Speakers on stage can now use Singing, Studio, Echo and Radio effects. Tap a name, the host picks it, and the app speaks every change out loud. Links in chat now have an Open link button too, so one tap opens your browser.",
+   "ur": "آپ کی آواز کو اب نیا رنگ ملے گا۔ اسٹیج پر بولنے والے کی آواز پر سنگنگ، اسٹوڈیو، ایکو اور ریڈیو ایفیکٹ لگ سکتا ہے۔ نام پر ٹیپ کریں، ہوسٹ منتخب کرتا ہے، اور ایپ ہر تبدیلی بول کر بتاتا ہے۔ چیٹ میں آنے والے لنک پر اب \"لنک کھولیں\" بٹن بھی ہے، ایک ٹیپ میں براؤزر میں کھل جاتا ہے۔"
+  },
+  "updatedAt": 1797760436659
+ },
+ "fscol": "https://firestore.googleapis.com/v1/projects/accessible-games-pro/databases/(default)/documents/announcements",
+ "fields": {
+  "text": {
+   "stringValue": "अब आवाज़ को नया रंग मिलेगा। स्टेज पर बोलने वाले की आवाज़ पर सिंगिंग, स्टूडियो, इको और रेडियो इफ़ेक्ट लग सकता है। नाम पर टैप कीजिए, होस्ट चुन लीजिए, और ऐप हर बदलाव बोलकर बताएगा। चैट में आए लिंक पर अब \"लिंक खोलें\" बटन मिलता है, एक टैप में ब्राउज़र में खुल जाता है।"
+  },
+  "text2": {
+   "stringValue": "A new colour for your voice. Speakers on stage can now use Singing, Studio, Echo and Radio effects. Tap a name, the host picks it, and the app speaks every change out loud. Links in chat now have an Open link button too, so one tap opens your browser."
+  },
+  "text3": {
+   "stringValue": "آپ کی آواز کو اب نیا رنگ ملے گا۔ اسٹیج پر بولنے والے کی آواز پر سنگنگ، اسٹوڈیو، ایکو اور ریڈیو ایفیکٹ لگ سکتا ہے۔ نام پر ٹیپ کریں، ہوسٹ منتخب کرتا ہے، اور ایپ ہر تبدیلی بول کر بتاتا ہے۔ چیٹ میں آنے والے لنک پر اب \"لنک کھولیں\" بٹن بھی ہے، ایک ٹیپ میں براؤزر میں کھل جاتا ہے۔"
+  },
+  "title": {
+   "stringValue": ""
+  },
+  "title2": {
+   "stringValue": ""
+  },
+  "title3": {
+   "stringValue": ""
+  },
+  "speak": {
+   "booleanValue": false
+  },
+  "ts": {
+   "integerValue": "1797760436659"
+  },
+  "at": {
+   "integerValue": "0"
+  }
+ }
+}

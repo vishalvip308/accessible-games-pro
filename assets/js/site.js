@@ -10,7 +10,9 @@ const state = {
   notices: [],
   visitor: null,
   visitorFailed: false,
-  isOwner: false
+  isOwner: false,
+  githubRelease: undefined,
+  settingsLoaded: false
 };
 
 /* ---------- daily thought and local weather ---------- */
@@ -324,70 +326,63 @@ function renderNotices() {
   }
 }
 
-/* Numbers only, so "5.7.43" and "5.7.43-beta" compare sensibly. */
-function versionParts(text) {
-  return String(text || "").split(/[^0-9]+/).filter(Boolean).map(Number);
-}
-
-/* True when the saved setting names an older build than the one this page
-   ships with. A saved setting that has fallen behind must not make the page
-   advertise an old version after a new APK is published. */
-function isOlderVersion(candidate, reference) {
-  const a = versionParts(candidate);
-  const b = versionParts(reference);
-  if (!a.length || !b.length) return false;
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    const left = a[i] || 0;
-    const right = b[i] || 0;
-    if (left !== right) return left < right;
-  }
-  return false;
-}
-
 function renderDownload() {
-  const saved = state.settings.version || "";
-  const behind = saved ? isOlderVersion(saved, siteDefaults.version) : false;
-  /* True when the saved settings describe an older build than the one this
-     page ships with: everything release-related then comes from the page
-     itself, so a stale saved copy can never be shown against a newer build. */
-  const url = (!behind && state.settings.apkUrl) || siteDefaults.apkUrl;
-  const version = (!behind && saved) || siteDefaults.version;
-  for (const id of ["download-btn", "download-btn-2"]) {
-    const link = qs("#" + id);
-    if (link) link.href = url;
-  }
-  const versionText = qs("#version-text");
-  if (versionText) versionText.textContent = t("hero.version", { version });
-  /* Release date and file size: published into the site settings with every
-     build, so the page shows the same numbers the panel holds. When the
-     settings do not carry them yet, the values written into the page stay. */
-  const dateEl = qs("#release-date");
-  if (dateEl && !behind && state.settings.releaseDate) {
-    const parsed = new Date(String(state.settings.releaseDate) + "T00:00:00");
-    if (!Number.isNaN(parsed.getTime())) {
+  /* GitHub is the release source of truth. Firebase release fields are used
+     only after the GitHub request fails; the HTML remains the final fallback. */
+  const release = state.githubRelease || (state.githubRelease === null && state.settingsLoaded ? {
+    version: state.settings.version,
+    apkUrl: state.settings.apkUrl,
+    publishedAt: state.settings.releaseDate,
+    sizeBytes: state.settings.sizeBytes
+  } : null);
+  const version = release?.version || "";
+  if (release) {
+    for (const id of ["download-btn", "download-btn-2"]) {
+      const link = qs("#" + id);
+      if (link && release.apkUrl) link.href = release.apkUrl;
+    }
+    const versionText = qs("#version-text");
+    if (versionText && version) versionText.textContent = t("hero.version", { version });
+    const releaseVersion = qs("#release-version");
+    if (releaseVersion && version) releaseVersion.textContent = version;
+
+    const dateEl = qs("#release-date");
+    const parsedDate = release.publishedAt ? new Date(release.publishedAt) : null;
+    if (dateEl && parsedDate && !Number.isNaN(parsedDate.getTime())) {
       dateEl.textContent = new Intl.DateTimeFormat(localeFor(getLang()), {
-        day: "numeric", month: "long", year: "numeric"
-      }).format(parsed);
+        day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+      }).format(parsedDate);
+    }
+    const sizeEl = qs("#release-size");
+    const sizeBytes = Number(release.sizeBytes);
+    if (sizeEl && Number.isFinite(sizeBytes) && sizeBytes > 0) {
+      sizeEl.textContent = new Intl.NumberFormat(localeFor(getLang()), {
+        minimumFractionDigits: 1, maximumFractionDigits: 1
+      }).format(sizeBytes / 1000000) + " MB";
     }
   }
-  const sizeEl = qs("#release-size");
-  const sizeBytes = Number(state.settings.sizeBytes);
-  if (sizeEl && !behind && sizeBytes > 0) {
-    sizeEl.textContent = new Intl.NumberFormat(localeFor(getLang()), {
-      minimumFractionDigits: 1, maximumFractionDigits: 1
-    }).format(sizeBytes / 1000000) + " MB";
+
+  const countEl = qs("#download-count");
+  if (countEl) {
+    const count = state.githubRelease?.downloadCount;
+    if (Number.isFinite(count) && count >= 0) {
+      countEl.textContent = t("dl.downloadCount", { count: formatNumber(count, getLang()) });
+      countEl.hidden = false;
+    } else {
+      countEl.textContent = "";
+      countEl.hidden = true;
+    }
   }
+
   const notesTitle = qs("#notes-title");
-  if (notesTitle) notesTitle.textContent = t("dl.notes", { version });
+  if (notesTitle) notesTitle.textContent = t("dl.notes", { version: version || qs("#release-version")?.textContent || siteDefaults.version });
   const notesBody = qs("#notes-text");
   const releaseList = qs("#release-list");
   if (notesBody) {
-    const notes = (behind ? siteDefaults.notes : state.settings.notes) || {};
+    const notes = state.settings.notes || siteDefaults.notes || {};
     const text = notes[getLang()] || notes.en || notes.hi || notes.ur || "";
     const lines = String(text || "").split("\n").map((line) => line.trim()).filter(Boolean);
     if (lines.length && releaseList) {
-      /* The published release notes replace the list built into the page,
-         one line per bullet, so the notice keeps its shape. */
       releaseList.textContent = "";
       for (const line of lines) {
         const item = document.createElement("li");
@@ -405,6 +400,38 @@ function renderDownload() {
       if (releaseList) releaseList.hidden = false;
     }
   }
+}
+
+const LATEST_RELEASE_API = "https://api.github.com/repos/vishalvip308/accessible-games-pro/releases/latest";
+
+async function readLatestRelease() {
+  const response = await fetch(LATEST_RELEASE_API, {
+    headers: { Accept: "application/vnd.github+json" },
+    cache: "no-store"
+  });
+  if (!response.ok) throw new Error("GitHub release read failed: " + response.status);
+  const data = await response.json();
+  const asset = Array.isArray(data.assets) ? data.assets.find((item) => /\.apk$/i.test(String(item.name || ""))) : null;
+  if (!data.tag_name || !data.published_at || !asset?.browser_download_url || !(Number(asset.size) > 0)) {
+    throw new Error("GitHub release metadata is incomplete");
+  }
+  return {
+    version: String(data.tag_name).replace(/^v/i, ""),
+    apkUrl: asset.browser_download_url,
+    publishedAt: data.published_at,
+    sizeBytes: Number(asset.size),
+    downloadCount: typeof asset.download_count === "number" && Number.isFinite(asset.download_count) ? asset.download_count : null
+  };
+}
+
+async function initReleaseData() {
+  try {
+    state.githubRelease = await readLatestRelease();
+  } catch (error) {
+    state.githubRelease = null;
+    console.warn("GitHub release metadata could not load", error);
+  }
+  renderDownload();
 }
 
 function renderContact() {
@@ -538,6 +565,7 @@ async function initLiveData() {
       const configSnap = await fb.get(fb.ref(fb.rtdb, SITE_ROOT + "/config"));
       if (configSnap.exists()) {
         state.settings = { ...state.settings, ...configSnap.val() };
+        state.settingsLoaded = true;
         renderDownload();
         renderContact();
         applySiteMaintenance();
@@ -576,6 +604,7 @@ async function useSettingsFromRest() {
     const settings = await readSettingsRest();
     if (settings) {
       state.settings = { ...state.settings, ...settings };
+      state.settingsLoaded = true;
       renderDownload();
       renderContact();
       applySiteMaintenance();
@@ -895,6 +924,7 @@ renderDownload();
 renderContact();
 window.setInterval(renderClock, 1000);
 initLiveData();
+initReleaseData();
 
 window.addEventListener("online", () => {
   if (state.visitor === null) showVisitorFromRest();

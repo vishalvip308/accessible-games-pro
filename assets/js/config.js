@@ -37,8 +37,8 @@ export const siteDefaults = {
   sha256: "2b84cbb9d872d9a5fc2996a3b475ea05ad64b922aceb285a219b14d603cafc25",
   contactEmail: "vishalvip308@gmail.com",
   notes: {
-    hi: "स्क्रीन रीडर और कर्सर अनुभव बेहतर किया गया है",
-    en: "Screen reader and cursor experience improved",
+    hi: "आपका AI असिस्टेंट अब जीवित है।\nअब आप उससे लिखकर कुछ भी पूछ सकते हैं, और वह आपको अपनी आवाज़ में जवाब देगी।\nकभी-कभी हो सकता है कि AI आपके जवाब देने में असमर्थ रहे। उस पर निरंतर कार्य चल रहा है। धैर्य के लिए आपका शुक्रिया।\nबोलकर बातचीत वाला हिस्सा अगले अपडेट में आ रहा है।",
+    en: "Your AI assistant is now live.\nAsk her anything by typing, and she answers in her own voice.\nSometimes the AI may not be able to answer. Work on this is continuing. Thank you for your patience.\nTalking to her by voice is coming in the next update.",
     ur: ""
   }
 };
